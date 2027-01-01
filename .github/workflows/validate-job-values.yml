@@ -1,0 +1,124 @@
+name: Validate job values
+
+on:
+  schedule:
+    # Quarterly: 1 January, 1 April, 1 July and 1 October at 09:15 UTC.
+    - cron: "15 9 1 1,4,7,10 *"
+  workflow_dispatch:
+    inputs:
+      angi_water:
+        description: "Angi water damage average (number only). Fill all four Angi values, or leave all four empty."
+        required: false
+        type: string
+      angi_fire:
+        description: "Angi fire damage average (number only)."
+        required: false
+        type: string
+      angi_mold:
+        description: "Angi mold remediation average (number only)."
+        required: false
+        type: string
+      angi_storm:
+        description: "Angi storm damage average (number only)."
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: validate-job-values
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright Chromium
+        run: |
+          python3 -m pip install --upgrade pip playwright
+          python3 -m playwright install --with-deps chromium
+
+      - name: Run validator
+        id: validate
+        env:
+          ANGI_WATER: ${{ inputs.angi_water }}
+          ANGI_FIRE: ${{ inputs.angi_fire }}
+          ANGI_MOLD: ${{ inputs.angi_mold }}
+          ANGI_STORM: ${{ inputs.angi_storm }}
+        run: |
+          OUT="$RUNNER_TEMP/job-values-ci"
+          mkdir -p "$OUT"
+          set +e
+          python3 scripts/ci_refresh.py --out-dir "$OUT" \
+            --angi-water "$ANGI_WATER" \
+            --angi-fire "$ANGI_FIRE" \
+            --angi-mold "$ANGI_MOLD" \
+            --angi-storm "$ANGI_STORM"
+          code=$?
+          set -e
+          if [ -f "$OUT/result.txt" ]; then
+            echo "result=$(cat "$OUT/result.txt")" >> "$GITHUB_OUTPUT"
+          fi
+          if [ "$code" -ne 0 ]; then
+            echo "::error file=scripts/ci_refresh.py::$(cat "$OUT/reason.txt" 2>/dev/null || echo 'Job values validation needs attention')"
+            exit 1
+          fi
+
+      - name: Check for changes
+        id: changes
+        if: steps.validate.outputs.result == 'clean'
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Everything already matches the consensus for today; nothing to open."
+          fi
+          git status --short
+
+      - name: Open pull request
+        if: steps.validate.outputs.result == 'clean' && steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          OUT="$RUNNER_TEMP/job-values-ci"
+          BRANCH="$(cat "$OUT/branch.txt")-run${{ github.run_number }}"
+          TITLE="$(cat "$OUT/title.txt")"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add -A
+          git commit -m "$TITLE"
+          git push -u origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "$OUT/body.md"
+
+      - name: Write run summary
+        if: always()
+        run: |
+          OUT="$RUNNER_TEMP/job-values-ci"
+          {
+            echo "## Job values validation"
+            echo ""
+            if [ -f "$OUT/result.txt" ]; then
+              echo "- Result: **$(cat "$OUT/result.txt")**"
+            else
+              echo "- Result: **failed before validation finished**"
+            fi
+            if [ -f "$OUT/title.txt" ]; then
+              echo "- Pull request title: $(cat "$OUT/title.txt")"
+            fi
+            if [ -f "$OUT/reason.txt" ]; then
+              echo "- $(cat "$OUT/reason.txt")"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

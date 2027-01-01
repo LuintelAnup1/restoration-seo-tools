@@ -39,6 +39,24 @@ python3 scripts/validate_job_values.py --apply
 
 The script writes `docs/job-values-report.json` and exits 1 when something needs attention.
 
+## Refreshing values from GitHub (quarterly workflow)
+
+`.github/workflows/validate-job-values.yml` runs this script every quarter (1 January, 1 April,
+1 July and 1 October at 09:15 UTC) and can also be started by hand from **Actions → Validate job
+values → Run workflow**.
+
+1. Leave the four Angi fields empty if the stored Angi figures are still within 90 days. If a
+   manual check is due, the run stops and names the Angi sources; check each figure on Angi, then
+   run the workflow again with all four values (water, fire, mold, storm) filled in.
+2. A clean run commits its changes to a `job-values/<date>-run<N>` branch and opens a pull request
+   with the consensus table, every core guide's status and the report diff.
+3. Review the pull request and merge it, then copy `roi-calculator/index.html`,
+   `roi-calculator/job-values.json` and `docs/job-values-report.json` to the live site and deploy.
+
+The workflow fails and changes nothing when a core guide cannot be verified or Angi needs a human
+check. The report is also published live at
+`https://restorationseoagency.com/tools/docs/job-values-report.json`.
+
 ## Editing the page
 
 In the `<script>` block near the bottom of `index.html`:

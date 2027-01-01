@@ -378,7 +378,8 @@ def build_table_html(data: dict, today: dt.date) -> tuple[str, str, str]:
     note = (
         f"Starting job values are guide consensus figures, not your invoices. Replace each with your own average invoice. "
         f"Close rate and gross margin defaults are planning assumptions, not published benchmarks, so use your own numbers. "
-        f"Automated re-check runs every {cadence} days; see scripts/validate_job_values.py and docs/job-values-report.json."
+        f"Automated re-check runs every {cadence} days; see scripts/validate_job_values.py and the "
+        f'<a href="../docs/job-values-report.json">validation report</a>.'
     )
     return caption, "\n".join(rows), note
 
@@ -400,7 +401,7 @@ def apply_html(data: dict, today: dt.date) -> None:
     replacements = [
         (CAPTION_START, CAPTION_END, "\n              " + html.escape(caption) + "\n            "),
         (ROWS_START, ROWS_END, "\n" + rows + "\n            "),
-        (NOTE_START, NOTE_END, html.escape(note)),
+        (NOTE_START, NOTE_END, note),
     ]
     for start, end, content in replacements:
         pattern = re.escape(start) + r".*?" + re.escape(end)

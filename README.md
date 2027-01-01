@@ -77,6 +77,21 @@ python3 scripts/validate_job_values.py --apply
 
 Angi blocks automated readers, so its four figures are checked in a browser and recorded with `--verify`; HomeGuide and the cross-check guides are fetched with Playwright; Fixr is read through `r.jina.ai`. See [`roi-calculator/README.md`](roi-calculator/README.md) for the consensus rule and the full routine. The 1 January 2027 run verified every core guide and all five computed defaults matched the calculator.
 
+### Running the check from GitHub
+
+The **Actions** tab has a **Validate job values** workflow. It runs on the quarterly schedule
+(1 January, 1 April, 1 July and 1 October at 09:15 UTC) and on demand through **Run workflow**.
+
+- A clean run commits to a `job-values/<date>-run<N>` branch and opens a pull request with the
+  consensus table, every core guide's status and the updated report.
+- If Angi needs its quarterly manual check, the run stops, changes nothing and names the Angi
+  sources. Check each figure on Angi and run the workflow again with all four Angi values filled
+  in (water, fire, mold, storm).
+- The workflow fails and changes nothing if a core guide cannot be verified.
+
+Merging a pull request updates this repository. The three live pages and the report at
+`https://restorationseoagency.com/tools/docs/job-values-report.json` are then synced from the repo.
+
 ## Repository layout
 
 ```
