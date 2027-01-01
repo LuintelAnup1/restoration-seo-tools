@@ -1,0 +1,1327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Business Profile Health Check for Restoration Companies (Free)</title>
+<meta name="description" content="Free Google Business Profile checklist and score for restoration companies. 25 checks on categories, services, reviews, photos, posts, Q&A, links and access, with a 30-day fix plan.">
+<link rel="canonical" href="https://restorationseoagency.com/tools/gbp-checker/">
+<!-- If you publish this tool somewhere else first (for example GitHub Pages), point canonical and og:url at that live URL until the page is added to restorationseoagency.com. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Google Business Profile Health Check for Restoration Companies">
+<meta property="og:description" content="25 checks, 100 points. Add your profile details, see where your restoration Google Business Profile loses calls, and get a 30-day fix plan.">
+<meta property="og:url" content="https://restorationseoagency.com/tools/gbp-checker/">
+<meta property="og:site_name" content="Restoration SEO Agency">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1a30">
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Manrope"; src: url("assets/fonts/manrope-latin.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+:root {
+  --ink: #0e1a30; --ink-2: #16243f; --paper: #f7f3ec; --cream: #fbf8f2; --white: #ffffff;
+  --coral: #f26a4f; --coral-bright: #ff8770; --coral-ink: #b54631; --coral-soft: #fcebe5;
+  --teal: #1f7a6b; --teal-dark: #145a4e; --teal-soft: #e4f1ed;
+  --amber: #e9a23b; --amber-soft: #fbf0d9; --amber-ink: #85560c;
+  --muted: #55637b; --muted-2: #7b879a;
+  --line: rgba(14, 26, 48, 0.12); --line-strong: rgba(14, 26, 48, 0.22);
+  --light-text: #c4cfe0; --light-muted: #9fb0c8; --light-line: rgba(255, 255, 255, 0.14);
+  --shadow-sm: 0 2px 10px rgba(14, 26, 48, 0.05);
+  --shadow-md: 0 18px 44px -20px rgba(14, 26, 48, 0.24);
+  --shadow-lg: 0 34px 70px -32px rgba(14, 26, 48, 0.38);
+  --font-display: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --wrap: 1120px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 520px at 85% -8%, rgba(242, 106, 79, 0.10), transparent 60%),
+    radial-gradient(900px 480px at -5% 12%, rgba(31, 122, 107, 0.09), transparent 60%),
+    var(--paper);
+  color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.62;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--teal-dark); }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+.site-header { padding: 20px 0; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; text-decoration: none; }
+.brand img { height: 38px; width: auto; display: block; }
+.nav { display: flex; align-items: center; gap: 20px; }
+.nav a { font-family: var(--font-display); font-weight: 700; font-size: 0.88rem; color: var(--ink); text-decoration: none; }
+.nav a:hover { color: var(--coral-ink); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 0 20px; border: 1.5px solid transparent; border-radius: 999px;
+  font-family: var(--font-display); font-size: 0.9rem; font-weight: 800; line-height: 1.2;
+  letter-spacing: -0.01em; text-align: center; text-decoration: none; cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid #ffb7a6; outline-offset: 2px; }
+.btn--ink { background: var(--ink); color: var(--cream); }
+.btn--ink:hover { background: var(--ink-2); }
+.btn--coral { background: var(--coral-bright); color: var(--ink); }
+.btn--coral:hover { background: #ff9a85; }
+.btn--ghost-light { background: rgba(255, 255, 255, 0.04); color: var(--cream); border-color: rgba(255, 255, 255, 0.28); }
+.btn--ghost-light:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.5); }
+.btn--sm { min-height: 40px; padding: 0 16px; font-size: 0.82rem; }
+.nav a.btn { color: var(--cream); }
+.nav a.btn:hover { color: var(--cream); }
+
+.hero { padding: 34px 0 26px; text-align: center; }
+.kicker {
+  display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 7px 15px; border-radius: 999px;
+  background: var(--coral-soft); color: var(--coral-ink); font-family: var(--font-display); font-size: 0.74rem;
+  font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.hero h1 { margin: 0 auto 14px; max-width: 900px; font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 4.6vw, 3.35rem); line-height: 1.05; letter-spacing: -0.035em; }
+.hero p { margin: 0 auto; max-width: 690px; color: var(--muted); font-size: 1.06rem; }
+.hero .hero-note { margin-top: 12px; font-size: 0.85rem; color: var(--muted-2); }
+
+.calc { padding: 8px 0 30px; }
+.calc-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 22px; align-items: start; }
+.calc-grid > * { min-width: 0; }
+.panel { border-radius: 26px; padding: 28px; }
+.inputs { background: rgba(255, 255, 255, 0.8); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.panel-head h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
+.progress { font-size: 0.78rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.link-btn { background: none; border: 0; padding: 4px 2px; cursor: pointer; font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.link-btn:hover { color: var(--ink); }
+
+.qgroup { margin-top: 20px; }
+.qgroup:first-of-type { margin-top: 16px; }
+.qgroup-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 2px 8px; }
+.qgroup-head h3 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--coral-ink); }
+.qgroup-head span { font-size: 0.74rem; font-weight: 600; color: var(--muted-2); font-variant-numeric: tabular-nums; }
+.q {
+  background: var(--white); border: 1px solid var(--line); border-radius: 14px;
+  padding: 11px 13px 12px; margin-bottom: 8px;
+}
+.q-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.q-text { margin: 0; font-size: 0.92rem; font-weight: 700; line-height: 1.4; flex: 1; }
+.seg { flex: none; display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(14, 26, 48, 0.07); gap: 2px; }
+.seg-btn {
+  border: 0; background: transparent; border-radius: 999px; cursor: pointer;
+  padding: 5px 10px; min-height: 28px;
+  font-family: var(--font-display); font-size: 0.72rem; font-weight: 800; color: var(--muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.seg-btn:hover { color: var(--ink); }
+.seg-btn[data-a="yes"][aria-pressed="true"] { background: var(--teal); color: #ffffff; }
+.seg-btn[data-a="no"][aria-pressed="true"] { background: var(--coral-ink); color: #ffffff; }
+.seg-btn[data-a="unsure"][aria-pressed="true"] { background: var(--amber-ink); color: #ffffff; }
+.q-tip { margin: 8px 0 0; font-size: 0.81rem; color: var(--muted); line-height: 1.5; padding-top: 8px; border-top: 1px dashed var(--line); }
+
+.profile { margin-top: 14px; padding: 14px; border-radius: 16px; background: var(--cream); border: 1px solid var(--line); }
+.profile-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.profile-head h3 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 0.92rem; letter-spacing: -0.01em; }
+.profile-note { margin: 5px 0 0; font-size: 0.76rem; color: var(--muted); line-height: 1.45; }
+.profile .fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; margin-top: 11px; }
+.profile .field { min-width: 0; }
+.profile .field-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-family: var(--font-display); font-size: 0.83rem; font-weight: 800; letter-spacing: -0.01em; }
+.profile .optional { font-family: var(--font-body); font-weight: 500; font-size: 0.72rem; color: var(--muted-2); }
+.profile .field-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.profile input, .profile select { width: 100%; height: 44px; min-width: 0; padding: 0 12px; border: 1.5px solid var(--line-strong); border-radius: 11px; background: var(--white); color: var(--ink); font-family: var(--font-body); font-size: 0.92rem; font-weight: 500; appearance: none; }
+.profile select { cursor: pointer; padding-right: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5 7 7.5l6-6' fill='none' stroke='%230e1a30' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+.profile input:focus, .profile select:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 3px rgba(242, 106, 79, 0.28); }
+
+/* Results */
+.results { position: relative; overflow: hidden; position: sticky; top: 18px; background: linear-gradient(158deg, #0e1a30 0%, #16243f 58%, #1b2c4b 100%); color: var(--cream); box-shadow: var(--shadow-lg); }
+.results::after { content: ""; position: absolute; width: 300px; height: 300px; right: -120px; top: -140px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 135, 112, 0.34), transparent 68%); pointer-events: none; }
+.results > * { position: relative; z-index: 1; }
+.eyebrow { margin: 0; font-family: var(--font-display); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--coral-bright); }
+.profile-line { margin: 7px 0 0; font-size: 0.8rem; color: var(--light-text); line-height: 1.45; overflow-wrap: anywhere; }
+.profile-line strong { color: var(--cream); font-weight: 700; }
+.score-top { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
+.ring { position: relative; width: 104px; height: 104px; flex: none; }
+.ring svg { display: block; width: 104px; height: 104px; }
+.ring-track { fill: none; stroke: rgba(255, 255, 255, 0.14); stroke-width: 8; }
+.ring-val { fill: none; stroke-width: 8; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dasharray 0.35s ease; }
+.tone-good .ring-val { stroke: #4fc3a1; }
+.tone-mid .ring-val { stroke: #f0b355; }
+.tone-low .ring-val { stroke: #ff8770; }
+.ring-num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 800; font-size: 1.9rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.ring-num small { margin-top: 3px; font-family: var(--font-body); font-weight: 600; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--light-muted); }
+.score-copy h2 { margin: 0 0 4px; font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; line-height: 1.1; letter-spacing: -0.025em; }
+.score-copy p { margin: 0; font-size: 0.86rem; color: var(--light-text); line-height: 1.45; }
+
+.cats { display: grid; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--light-line); }
+.cat { display: grid; grid-template-columns: 134px 1fr 40px; align-items: center; gap: 10px; }
+.cat-label { font-size: 0.78rem; color: var(--light-text); font-weight: 600; }
+.cat-bar { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.cat-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: #4fc3a1; transition: width 0.35s ease; }
+.cat.tone-mid .cat-bar i { background: #f0b355; }
+.cat.tone-low .cat-bar i { background: #ff8770; }
+.cat-pts { text-align: right; font-size: 0.74rem; color: var(--light-text); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.fixes { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--light-line); }
+.fixes h3 { margin: 0 0 10px; font-family: var(--font-display); font-weight: 800; font-size: 0.86rem; letter-spacing: 0.02em; color: var(--cream); }
+.fix-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.fix-item { display: flex; gap: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.055); border: 1px solid var(--light-line); }
+.fix-num { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--coral-bright); color: var(--ink); font-family: var(--font-display); font-weight: 800; font-size: 0.72rem; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.fix-body strong { display: block; font-size: 0.84rem; font-weight: 700; line-height: 1.4; color: var(--cream); }
+.fix-when { display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: var(--light-text); font-family: var(--font-display); font-size: 0.6rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; vertical-align: 1px; }
+.fix-body span { display: block; margin-top: 3px; font-size: 0.77rem; color: var(--light-text); line-height: 1.45; }
+.fix-empty { margin: 0; padding: 11px 12px; border-radius: 12px; background: rgba(79, 195, 161, 0.14); border: 1px solid rgba(79, 195, 161, 0.35); color: #b6f0e0; font-size: 0.82rem; line-height: 1.45; }
+.fix-prompt { margin: 0; font-size: 0.82rem; color: var(--light-text); }
+.more-note { margin: 8px 0 0; font-size: 0.76rem; color: var(--light-muted); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.actions .btn--coral { flex: 1 1 100%; }
+.copy-status { min-height: 20px; margin: 10px 0 0; font-size: 0.8rem; color: #9fe0cf; }
+.fine { margin: 8px 0 0; font-size: 0.75rem; color: var(--light-muted); line-height: 1.45; }
+
+/* Embed */
+.embed-foot { display: none; }
+
+/* Below-fold content */
+.below { padding: 12px 0 10px; }
+.section { padding: 32px 0; }
+.section h2 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -0.03em; line-height: 1.15; }
+.section .sub { margin: 0 0 20px; color: var(--muted); max-width: 740px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.card { background: rgba(255, 255, 255, 0.72); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: var(--shadow-sm); }
+.card h3 { margin: 0 0 10px; font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.015em; }
+.card p { margin: 0 0 10px; color: var(--muted); font-size: 0.94rem; }
+.card p:last-child { margin-bottom: 0; }
+.formula { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+.formula li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding: 10px 13px; border-radius: 12px; background: var(--cream); border: 1px solid var(--line); font-size: 0.9rem; }
+.formula b { font-family: var(--font-display); font-weight: 800; }
+.formula code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.83rem; color: var(--teal-dark); }
+.checklist { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.checklist li { position: relative; padding-left: 22px; color: var(--muted); font-size: 0.92rem; }
+.checklist li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
+details.faq { background: rgba(255, 255, 255, 0.72); border: 1px solid var(--line); border-radius: 16px; padding: 0 18px; margin-bottom: 10px; }
+details.faq summary { cursor: pointer; list-style: none; padding: 16px 30px 16px 0; position: relative; font-family: var(--font-display); font-weight: 800; font-size: 0.98rem; letter-spacing: -0.01em; }
+details.faq summary::-webkit-details-marker { display: none; }
+details.faq summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 9px; height: 9px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateY(-70%) rotate(45deg); transition: transform 0.2s ease; }
+details.faq[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+details.faq .answer { padding: 0 0 16px; color: var(--muted); font-size: 0.94rem; }
+details.faq .answer p { margin: 0; }
+
+.site-footer { border-top: 1px solid var(--line); padding: 26px 0 40px; margin-top: 10px; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.site-footer .brand img { height: 30px; }
+.site-footer p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 16px; }
+.site-footer nav a { font-size: 0.82rem; color: var(--muted); text-decoration: none; }
+.site-footer nav a:hover { color: var(--ink); text-decoration: underline; }
+
+/* Embed mode */
+body.is-embed { background: var(--paper); }
+body.is-embed .site-header, body.is-embed .hero, body.is-embed .below, body.is-embed .site-footer { display: none; }
+body.is-embed .wrap { max-width: 700px; padding: 0 14px; }
+body.is-embed .calc { padding: 14px 0 6px; }
+body.is-embed .calc-grid { grid-template-columns: 1fr; gap: 12px; }
+body.is-embed .panel { padding: 18px; border-radius: 20px; }
+body.is-embed .results { position: relative; top: auto; }
+body.is-embed .actions .btn--ghost-light, body.is-embed .copy-status, body.is-embed .fine, body.is-embed .link-btn { display: none; }
+body.is-embed .embed-foot { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 0 12px; font-size: 0.78rem; color: var(--muted); text-align: center; }
+body.is-embed .embed-foot a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 960px) {
+  .calc-grid { grid-template-columns: 1fr; }
+  .results { position: relative; top: auto; }
+  .two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .wrap { padding: 0 16px; }
+  .nav a:not(.btn) { display: none; }
+  .hero { padding: 20px 0 16px; }
+  .kicker { font-size: 0.66rem; letter-spacing: 0.07em; padding: 6px 12px; }
+  .panel { padding: 18px; border-radius: 20px; }
+  .q-top { flex-direction: column; gap: 8px; }
+  .seg { align-self: flex-start; }
+  .seg-btn { padding: 6px 13px; min-height: 32px; }
+  .profile .field-pair { grid-template-columns: minmax(0, 1fr); }
+  .score-top { gap: 12px; }
+  .ring, .ring svg { width: 90px; height: 90px; }
+  .ring-num { font-size: 1.65rem; }
+  .score-copy h2 { font-size: 1.45rem; }
+  .cat { grid-template-columns: 112px 1fr 36px; gap: 8px; }
+  .actions .btn { flex: 1 1 100%; }
+  .section { padding: 24px 0; }
+}
+@media print {
+  body { background: #fff; }
+  .site-header, .hero, .actions, .copy-status, .below, .site-footer, .link-btn, .profile { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  .calc-grid { display: block; }
+  .panel { box-shadow: none; border: 1px solid #888; page-break-inside: avoid; }
+  .inputs { margin-bottom: 16px; background: #fff; }
+  .results { background: #fff !important; color: #000 !important; }
+  .results::after { display: none; }
+  .eyebrow, .score-copy p, .cat-label, .cat-pts, .fix-body span, .more-note, .fine, .eyebrow { color: #333 !important; }
+  .score-copy h2, .ring-num, .fix-body strong, .fixes h3 { color: #000 !important; }
+  .fix-item, .fix-empty, .fix-prompt { border: 1px solid #999; background: #fff; color: #000; }
+  .fix-body span { color: #333; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="https://restorationseoagency.com/?utm_source=gbp-checker&amp;utm_medium=tool&amp;utm_campaign=brand" aria-label="Restoration SEO Agency">
+      <img src="assets/brand/logo-light.svg" alt="Restoration SEO Agency" width="150" height="41">
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="../roi-calculator/">ROI calculator</a>
+      <a href="../schema-generator/">Schema generator</a>
+      <a class="btn btn--ink" href="https://restorationseoagency.com/contact/?utm_source=gbp-checker&amp;utm_medium=tool&amp;utm_campaign=header">Free SEO audit</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">Free tool · 25 checks · No signup</p>
+      <h1>Google Business Profile Health Check for Restoration Companies</h1>
+      <p>Twenty-five questions on your Google Business Profile. Add your profile details, see where it loses calls, and get a 30-day fix plan.</p>
+      <p class="hero-note">Answer as a customer would see your profile. Placeholder example uses <strong>restorationtest.xyz</strong>. Nothing is sent or stored.</p>
+    </div>
+  </section>
+
+  <section class="calc" id="checker" aria-label="Google Business Profile health check">
+    <div class="wrap">
+      <div class="calc-grid">
+
+        <div class="panel inputs">
+          <div class="panel-head">
+            <h2>Your Google Business Profile</h2>
+            <span class="progress" id="progress">0 of 25 answered</span>
+          </div>
+
+          <div class="profile" id="profile">
+            <div class="profile-head">
+              <h3>Profile details <span class="optional">optional</span></h3>
+              <button class="link-btn" type="button" id="clear-profile">Clear profile</button>
+            </div>
+            <p class="profile-note">Personalises the report and copied summary. Placeholder example at <strong>restorationtest.xyz</strong>; replace it with your details.</p>
+            <div class="fields">
+              <div class="field">
+                <label class="field-label" for="gbp-name">Business name</label>
+                <input id="gbp-name" type="text" autocomplete="organization" placeholder="Your Restoration Company">
+              </div>
+              <div class="field-pair">
+                <div class="field">
+                  <label class="field-label" for="gbp-url">Website</label>
+                  <input id="gbp-url" type="url" inputmode="url" placeholder="https://restorationtest.xyz">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="gbp-loss">Main loss type</label>
+                  <select id="gbp-loss">
+                    <option value="water" selected>Water damage</option>
+                    <option value="fire">Fire &amp; smoke</option>
+                    <option value="mold">Mold remediation</option>
+                    <option value="storm">Storm damage</option>
+                    <option value="sewage">Sewage / biohazard</option>
+                    <option value="rebuild">Reconstruction</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-pair">
+                <div class="field">
+                  <label class="field-label" for="gbp-area">Service area</label>
+                  <input id="gbp-area" type="text" placeholder="Sample City, TX">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="gbp-phone">Main phone</label>
+                  <input id="gbp-phone" type="tel" placeholder="+1 555 555 0100">
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="gbp-maps">Google Business Profile link <span class="optional">optional</span></label>
+                <input id="gbp-maps" type="url" inputmode="url" placeholder="https://maps.google.com/...">
+              </div>
+            </div>
+          </div>
+
+          <div id="checklist">
+
+            <div class="qgroup" data-group="cat">
+              <div class="qgroup-head"><h3>Categories &amp; basics</h3><span id="grp-cat">0/20</span></div>
+
+              <div class="q" data-q="cat-primary">
+                <div class="q-top">
+                  <p class="q-text">Your primary category matches your top loss type (water, fire, mold or storm).</p>
+                  <div class="seg" role="group" aria-label="Primary category matches your top loss type">
+                    <button class="seg-btn" type="button" data-q="cat-primary" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="cat-primary" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="cat-primary" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Open your profile as a customer. If water damage is most of your revenue, make that the primary category and list fire, mold and storm as additional categories.</p>
+              </div>
+
+              <div class="q" data-q="cat-name">
+                <div class="q-top">
+                  <p class="q-text">Your name is the real business name, with no keywords added.</p>
+                  <div class="seg" role="group" aria-label="Name is the real business name">
+                    <button class="seg-btn" type="button" data-q="cat-name" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="cat-name" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="cat-name" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Keyword-stuffed names such as “Water Damage Dallas Pros” can lose the profile. Use the name on your vans, invoices and signage.</p>
+              </div>
+
+              <div class="q" data-q="cat-address">
+                <div class="q-top">
+                  <p class="q-text">Your address or service-area setup matches how customers reach you.</p>
+                  <div class="seg" role="group" aria-label="Address or service area matches how customers reach you">
+                    <button class="seg-btn" type="button" data-q="cat-address" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="cat-address" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="cat-address" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>A staffed office should show its address. If crews drive to customers from a home or yard, hide the address and list the cities you serve instead.</p>
+              </div>
+
+              <div class="q" data-q="cat-contact">
+                <div class="q-top">
+                  <p class="q-text">Phone and hours are accurate, and 24/7 emergency availability is shown if you offer it.</p>
+                  <div class="seg" role="group" aria-label="Phone and hours are accurate">
+                    <button class="seg-btn" type="button" data-q="cat-contact" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="cat-contact" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="cat-contact" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Use a number that rings to a person or dispatcher, update holiday hours, and only mark 24/7 emergency availability where it is true.</p>
+              </div>
+              <div class="q" data-q="cat-nap">
+                <div class="q-top">
+                  <p class="q-text">Your name, address and phone match your website and invoices exactly.</p>
+                  <div class="seg" role="group" aria-label="Name, address and phone match your website and invoices">
+                    <button class="seg-btn" type="button" data-q="cat-nap" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="cat-nap" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="cat-nap" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Google cross-checks your profile against your site and other listings. Pick one format for the business name, one address and one main phone number, and use them everywhere.</p>
+              </div>
+            </div>
+
+            <div class="qgroup" data-group="svc">
+              <div class="qgroup-head"><h3>Services &amp; description</h3><span id="grp-svc">0/20</span></div>
+
+              <div class="q" data-q="svc-desc">
+                <div class="q-top">
+                  <p class="q-text">Your description names your loss types, service area and insurance-claim help.</p>
+                  <div class="seg" role="group" aria-label="Description names loss types, service area and insurance help">
+                    <button class="seg-btn" type="button" data-q="svc-desc" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="svc-desc" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="svc-desc" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>The description allows 750 characters. Name the losses you restore, the cities you cover and that you work with insurance claims, in plain sentences.</p>
+              </div>
+
+              <div class="q" data-q="svc-list">
+                <div class="q-top">
+                  <p class="q-text">Every loss type you handle is listed as a service with a short description.</p>
+                  <div class="seg" role="group" aria-label="Every loss type is listed as a service">
+                    <button class="seg-btn" type="button" data-q="svc-list" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="svc-list" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="svc-list" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Add water damage restoration, fire and smoke restoration, mold remediation, storm damage, sewage cleanup and reconstruction. Skip services you do not want calls for.</p>
+              </div>
+
+              <div class="q" data-q="svc-emergency">
+                <div class="q-top">
+                  <p class="q-text">Emergency or 24-hour availability is marked on the profile where it is true.</p>
+                  <div class="seg" role="group" aria-label="Emergency availability is marked where true">
+                    <button class="seg-btn" type="button" data-q="svc-emergency" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="svc-emergency" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="svc-emergency" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Use the emergency service or hours settings for response you actually offer. Owners searching at 2 a.m. look for exactly this.</p>
+              </div>
+
+              <div class="q" data-q="svc-areas">
+                <div class="q-top">
+                  <p class="q-text">Service areas list the cities and ZIPs you really cover, not whole states.</p>
+                  <div class="seg" role="group" aria-label="Service areas list the cities you really cover">
+                    <button class="seg-btn" type="button" data-q="svc-areas" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="svc-areas" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="svc-areas" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Match service areas to the cities in your website copy. Covering fifty random towns dilutes trust and brings calls you will not take.</p>
+              </div>
+              <div class="q" data-q="svc-natural">
+                <div class="q-top">
+                  <p class="q-text">Your description reads naturally, with no keyword lists or city stuffing.</p>
+                  <div class="seg" role="group" aria-label="Description reads naturally without keyword stuffing">
+                    <button class="seg-btn" type="button" data-q="svc-natural" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="svc-natural" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="svc-natural" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Write sentences the way you would explain your service to a neighbour. A comma-separated list of cities or “best water damage restoration near me” can get the description rejected or the profile suspended.</p>
+              </div>
+            </div>
+
+            <div class="qgroup" data-group="rev">
+              <div class="qgroup-head"><h3>Reviews</h3><span id="grp-rev">0/20</span></div>
+
+              <div class="q" data-q="rev-count">
+                <div class="q-top">
+                  <p class="q-text">You have 25 or more Google reviews.</p>
+                  <div class="seg" role="group" aria-label="You have 25 or more Google reviews">
+                    <button class="seg-btn" type="button" data-q="rev-count" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="rev-count" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="rev-count" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Ask every happy job for a review the day you finish. Twenty-five is a practitioner target where a profile looks established to someone comparing three companies, not a Google rule.</p>
+              </div>
+
+              <div class="q" data-q="rev-rating">
+                <div class="q-top">
+                  <p class="q-text">Your rating is 4.5 stars or higher.</p>
+                  <div class="seg" role="group" aria-label="Rating is 4.5 stars or higher">
+                    <button class="seg-btn" type="button" data-q="rev-rating" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="rev-rating" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="rev-rating" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Reply to negatives quickly and fix the cause. Keep asking happy customers so one bad review does not sit at the top.</p>
+              </div>
+
+              <div class="q" data-q="rev-flow">
+                <div class="q-top">
+                  <p class="q-text">You get at least 3 new reviews in most months.</p>
+                  <div class="seg" role="group" aria-label="You get at least 3 new reviews most months">
+                    <button class="seg-btn" type="button" data-q="rev-flow" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="rev-flow" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="rev-flow" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Make a review ask part of every job close-out. Text or email the review link from your profile. Recent reviews carry more weight with customers than old ones.</p>
+              </div>
+
+              <div class="q" data-q="rev-reply">
+                <div class="q-top">
+                  <p class="q-text">You reply to every review, positive and negative, within 7 days.</p>
+                  <div class="seg" role="group" aria-label="You reply to every review within 7 days">
+                    <button class="seg-btn" type="button" data-q="rev-reply" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="rev-reply" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="rev-reply" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Thank positive reviewers by name and job type. Answer negatives calmly with what you fixed and an off-line contact. Do not argue in public.</p>
+              </div>
+              <div class="q" data-q="rev-ask">
+                <div class="q-top">
+                  <p class="q-text">You have a repeatable way to ask every happy customer for a review.</p>
+                  <div class="seg" role="group" aria-label="You have a repeatable review request process">
+                    <button class="seg-btn" type="button" data-q="rev-ask" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="rev-ask" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="rev-ask" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Put the review short link in your job close-out checklist or dispatch software so the ask happens on every job, not only when someone remembers.</p>
+              </div>
+            </div>
+
+            <div class="qgroup" data-group="content">
+              <div class="qgroup-head"><h3>Photos, posts &amp; Q&amp;A</h3><span id="grp-content">0/20</span></div>
+
+              <div class="q" data-q="photo-count">
+                <div class="q-top">
+                  <p class="q-text">You have 20 or more photos on the profile.</p>
+                  <div class="seg" role="group" aria-label="You have 20 or more photos">
+                    <button class="seg-btn" type="button" data-q="photo-count" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="photo-count" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="photo-count" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Mix exterior, team, vans, equipment and job photos. Twenty is a practical target, not a Google rule.</p>
+              </div>
+
+              <div class="q" data-q="photo-real">
+                <div class="q-top">
+                  <p class="q-text">Photos show real jobs (before/after, extraction, drying, containment), not stock images and the logo alone.</p>
+                  <div class="seg" role="group" aria-label="Photos show real jobs, not stock images only">
+                    <button class="seg-btn" type="button" data-q="photo-real" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="photo-real" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="photo-real" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Captions help: “Water extraction, Plano TX” or “Containment on a mold job, Frisco”. Keep images professional; skip anything gruesome or identifying a customer's home.</p>
+              </div>
+
+              <div class="q" data-q="photo-recent">
+                <div class="q-top">
+                  <p class="q-text">You added new photos in the last 30 days.</p>
+                  <div class="seg" role="group" aria-label="You added new photos in the last 30 days">
+                    <button class="seg-btn" type="button" data-q="photo-recent" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="photo-recent" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="photo-recent" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Add two or three fresh job photos each month. New photos signal an active profile and show customers current work.</p>
+              </div>
+              <div class="q" data-q="posts-recent">
+                <div class="q-top">
+                  <p class="q-text">You have posted on the profile in the last 30 days.</p>
+                  <div class="seg" role="group" aria-label="You posted in the last 30 days">
+                    <button class="seg-btn" type="button" data-q="posts-recent" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="posts-recent" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="posts-recent" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Post a storm or freeze reminder, a finished job photo or a review thank-you. Weekly is ideal; monthly is the minimum target here.</p>
+              </div>
+
+              <div class="q" data-q="qa-owner">
+                <div class="q-top">
+                  <p class="q-text">The Q&amp;A section has at least 5 questions answered by you or your team.</p>
+                  <div class="seg" role="group" aria-label="Q&A has at least 5 owner-answered questions">
+                    <button class="seg-btn" type="button" data-q="qa-owner" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="qa-owner" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="qa-owner" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Post the questions customers really ask (cost, insurance, timing, mold) from your team and answer them as the owner. You may seed questions; do not pretend to be a customer.</p>
+              </div>
+            </div>
+
+            <div class="qgroup" data-group="tech">
+              <div class="qgroup-head"><h3>Links &amp; access</h3><span id="grp-tech">0/20</span></div>
+
+              <div class="q" data-q="tech-website">
+                <div class="q-top">
+                  <p class="q-text">Your website link points to your current restoration site, not an old domain or a directory listing.</p>
+                  <div class="seg" role="group" aria-label="Website link points to your current site">
+                    <button class="seg-btn" type="button" data-q="tech-website" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="tech-website" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="tech-website" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Link to the homepage or main service page on the site you actually maintain, and tap it on a phone to make sure it loads.</p>
+              </div>
+
+              <div class="q" data-q="tech-quote">
+                <div class="q-top">
+                  <p class="q-text">The quote or appointment link is set and opens the page you expect.</p>
+                  <div class="seg" role="group" aria-label="Quote or appointment link is set and works">
+                    <button class="seg-btn" type="button" data-q="tech-quote" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="tech-quote" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="tech-quote" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Send appointment links to your estimate form, not a contact page that goes nowhere. Test it on a phone every month.</p>
+              </div>
+
+              <div class="q" data-q="tech-access">
+                <div class="q-top">
+                  <p class="q-text">You are verified, and you or your team own the profile (not an old agency or former employee).</p>
+                  <div class="seg" role="group" aria-label="You own the verified profile">
+                    <button class="seg-btn" type="button" data-q="tech-access" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="tech-access" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="tech-access" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Check who has Owner and Manager access. Remove stale accounts and keep the verification email and phone number current.</p>
+              </div>
+
+              <div class="q" data-q="tech-perf">
+                <div class="q-top">
+                  <p class="q-text">You checked GBP Performance (calls, website clicks, direction requests) in the last 30 days.</p>
+                  <div class="seg" role="group" aria-label="You checked GBP Performance in the last 30 days">
+                    <button class="seg-btn" type="button" data-q="tech-perf" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="tech-perf" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="tech-perf" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>Look at Calls and Website clicks. Calls matter most for restoration. If website clicks rise but calls do not, check your phone number and how fast you answer.</p>
+              </div>
+              <div class="q" data-q="tech-track">
+                <div class="q-top">
+                  <p class="q-text">You use a tracked phone number or tagged website link to measure Google calls.</p>
+                  <div class="seg" role="group" aria-label="You track calls or visits from Google">
+                    <button class="seg-btn" type="button" data-q="tech-track" data-a="yes" aria-pressed="false">Yes</button>
+                    <button class="seg-btn" type="button" data-q="tech-track" data-a="no" aria-pressed="false">No</button>
+                    <button class="seg-btn" type="button" data-q="tech-track" data-a="unsure" aria-pressed="false">Not sure</button>
+                  </div>
+                </div>
+                <p class="q-tip" hidden>A UTM-tagged website link or a call-tracking number shows which calls started on Google. If you use call tracking, make sure the tracked number is also what appears on the profile.</p>
+              </div>
+            </div>
+
+          </div>
+          <p style="margin:14px 0 0;font-size:0.78rem;color:var(--muted);">Unanswered questions score zero. Each Yes is worth 4 points. <button class="link-btn" type="button" id="reset">Clear all answers</button></p>
+        </div>
+
+        <div class="panel results" aria-label="GBP health check result">
+          <p class="eyebrow">Your profile score</p>
+          <p class="profile-line" id="profile-line" hidden></p>
+          <div class="score-top">
+            <div class="ring tone-low" id="score-ring">
+              <svg viewBox="0 0 104 104" aria-hidden="true">
+                <circle class="ring-track" cx="52" cy="52" r="45"></circle>
+                <circle class="ring-val" id="ring-val" cx="52" cy="52" r="45" stroke-dasharray="0 282.74"></circle>
+              </svg>
+              <div class="ring-num"><span id="score-num">—</span><small>of 100</small></div>
+            </div>
+            <div class="score-copy">
+              <h2 id="band-title">Start the check</h2>
+              <p id="band-sub">Answer the 25 questions on the left. Most owners finish in about 4 minutes.</p>
+            </div>
+          </div>
+
+          <div class="cats" aria-hidden="true">
+            <div class="cat tone-low" data-cat="cat"><span class="cat-label">Categories &amp; basics</span><span class="cat-bar"><i id="bar-cat"></i></span><span class="cat-pts" id="pts-cat">0/20</span></div>
+            <div class="cat tone-low" data-cat="svc"><span class="cat-label">Services &amp; description</span><span class="cat-bar"><i id="bar-svc"></i></span><span class="cat-pts" id="pts-svc">0/20</span></div>
+            <div class="cat tone-low" data-cat="rev"><span class="cat-label">Reviews</span><span class="cat-bar"><i id="bar-rev"></i></span><span class="cat-pts" id="pts-rev">0/20</span></div>
+            <div class="cat tone-low" data-cat="content"><span class="cat-label">Photos, posts &amp; Q&amp;A</span><span class="cat-bar"><i id="bar-content"></i></span><span class="cat-pts" id="pts-content">0/20</span></div>
+            <div class="cat tone-low" data-cat="tech"><span class="cat-label">Links &amp; access</span><span class="cat-bar"><i id="bar-tech"></i></span><span class="cat-pts" id="pts-tech">0/20</span></div>
+          </div>
+
+          <div class="fixes">
+            <h3 id="fixes-title">Fix these first</h3>
+            <ol class="fix-list" id="fix-list"></ol>
+            <p class="fix-prompt" id="fix-prompt">Answer the questions to build your prioritized fix list.</p>
+            <p class="more-note" id="more-note" hidden></p>
+          </div>
+
+          <div class="actions">
+            <a class="btn btn--coral" href="https://restorationseoagency.com/contact/?utm_source=gbp-checker&amp;utm_medium=tool&amp;utm_campaign=results-cta">Get a free GBP audit</a>
+            <button class="btn btn--ghost-light btn--sm" type="button" id="copy-link">Copy result link</button>
+            <button class="btn btn--ghost-light btn--sm" type="button" id="copy-summary">Copy summary</button>
+            <button class="btn btn--ghost-light btn--sm" type="button" id="print-btn">Print / save PDF</button>
+          </div>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          <p class="fine">Self-assessment only. Not affiliated with Google, and these are not official ranking factors. Scores and targets are practical guides, not guarantees of calls or rankings.</p>
+        </div>
+      </div>
+
+      <p class="embed-foot">GBP checker by <a href="https://restorationseoagency.com/?utm_source=embed&amp;utm_medium=widget&amp;utm_campaign=gbp-checker">Restoration SEO Agency</a></p>
+    </div>
+  </section>
+
+  <div class="below">
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">How the score works</h2>
+        <p class="sub">Twenty-five checks in five groups. Each “Yes” is worth 4 points. “No” and “Not sure” score zero and appear in your fix list, tagged Today, This week or This month.</p>
+        <div class="two-col">
+          <div class="card">
+            <h3>The scoring</h3>
+            <ul class="formula">
+              <li><b>Yes</b> <code>4 points</code></li>
+              <li><b>No or Not sure</b> <code>0 points, added to fixes</code></li>
+              <li><b>80–100</b> <code>Map-ready: keep the habits going</code></li>
+              <li><b>50–79</b> <code>Leaks to fix: work the Today and This week fixes</code></li>
+              <li><b>0–49</b> <code>Big gaps: fix basics and reviews first</code></li>
+            </ul>
+            <p style="margin-top:12px">“Not sure” scores the same as “No” because an unverified profile setting is a gap until you check it.</p>
+          </div>
+          <div class="card">
+            <h3>What it does and does not measure</h3>
+            <p style="margin:0 0 10px">The five groups: categories and basics, services and description, reviews, photos/posts/Q&amp;A, and links and access. Fixes carry a Today, This week or This month tag.</p>
+            <ul class="checklist">
+              <li>It checks the profile settings, proof and habits restoration owners control.</li>
+              <li>Profile details you type (name, website, phone, area, loss type) only label the report and stay in your browser.</li>
+              <li>It does not crawl your live profile. You answer from what customers see.</li>
+              <li>Google does not publish local ranking factors, so the targets here (25 reviews, 3 a month, 20 photos, 5 Q&amp;As) are practitioner guides, not Google rules.</li>
+              <li>Rankings also depend on proximity, competitors, your website and your reviews. A high score is not a guaranteed position.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <h2 id="why-title">Why these checks matter for restoration companies</h2>
+        <p class="sub">Restoration is an emergency purchase. Owners compare two or three profiles in minutes, often on a phone at night.</p>
+        <div class="two-col">
+          <div class="card">
+            <h3>Urgency and trust</h3>
+            <p>Loss types, emergency availability, an accurate phone number and replies to reviews all tell a panicked owner that you handle their exact problem now. A profile that only says “contractor” makes them keep scrolling.</p>
+          </div>
+          <div class="card">
+            <h3>Proof from real jobs</h3>
+            <p>Reviews and real job photos do the work your website cannot in a map result. A steady flow of recent reviews and before/after photos separates you from listings with five old reviews and a logo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <p class="sub">Short answers before you use the score to change your profile.</p>
+
+        <details class="faq">
+          <summary>How is the Google Business Profile score calculated?</summary>
+          <div class="answer"><p>Twenty-five checks across five areas: categories and basics, services and description, reviews, photos/posts/Q&amp;A, and links and access. Each yes answer is worth 4 points for a score out of 100. A no or not sure answer scores zero and appears in your fix list.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Are these official Google ranking factors?</summary>
+          <div class="answer"><p>No. Google does not publish a ranking formula for the local pack or Maps. These checks are profile-completeness, trust and conversion practices that restoration owners can control. The thresholds (25 reviews, 20 photos, 3 new reviews a month, 5 Q&amp;As) are practitioner targets, not Google rules. This tool is not affiliated with Google.</p></div>
+        </details>
+        <details class="faq">
+          <summary>How many Google reviews should a restoration company have?</summary>
+          <div class="answer"><p>There is no official number. This check uses 25 or more as the target because that is where a profile looks established to a homeowner comparing three companies. A steady flow of new reviews matters more than a one-time burst, so ask after every completed job.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Why does 24/7 emergency response matter on a Google Business Profile?</summary>
+          <div class="answer"><p>Water and fire losses are urgent searches, often at night or on a weekend. When hours, emergency services and a working phone number line up, the profile makes sense to a panicked owner. Inconsistent hours or a phone that rings out send that owner to the next listing.</p></div>
+        </details>
+        <details class="faq">
+          <summary>How often should I run this check?</summary>
+          <div class="answer"><p>Quarterly, after storm or freeze season, and after any change to your phone number, address, website or review process. Use the Copy result link button to save your answers and compare next time.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Does the tool store my business details?</summary>
+          <div class="answer"><p>No. The business name, website, phone, service area and loss type stay in your browser and only label the report and copied summary. The Copy result link button puts them in the page address with your answers so the shared link reopens the same report.</p></div>
+        </details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="https://restorationseoagency.com/?utm_source=gbp-checker&amp;utm_medium=tool&amp;utm_campaign=footer" aria-label="Restoration SEO Agency">
+      <img src="assets/brand/logo-light.svg" alt="Restoration SEO Agency" width="118" height="32">
+    </a>
+    <nav aria-label="Footer">
+      <a href="../roi-calculator/">ROI calculator</a>
+      <a href="../schema-generator/">Schema generator</a>
+      <a href="https://restorationseoagency.com/services/?utm_source=gbp-checker&amp;utm_medium=tool&amp;utm_campaign=footer">Services</a>
+      <a href="https://restorationseoagency.com/contact/?utm_source=gbp-checker&amp;utm_medium=tool&amp;utm_campaign=footer">Contact</a>
+    </nav>
+    <p>© 2027 Restoration SEO Agency · Runs in your browser. Nothing is sent or stored.</p>
+  </div>
+</footer>
+
+<p class="sr-only" id="live-summary" aria-live="polite"></p>
+
+<script>
+(function () {
+  'use strict';
+
+  var GROUPS = [
+    { key: 'cat', label: 'Categories & basics' },
+    { key: 'svc', label: 'Services & description' },
+    { key: 'rev', label: 'Reviews' },
+    { key: 'content', label: 'Photos, posts & Q&A' },
+    { key: 'tech', label: 'Links & access' }
+  ];
+  var POINTS = 4;
+  var LOSS_LABELS = {
+    water: 'Water damage',
+    fire: 'Fire & smoke',
+    mold: 'Mold remediation',
+    storm: 'Storm damage',
+    sewage: 'Sewage / biohazard',
+    rebuild: 'Reconstruction'
+  };
+  var WHEN_LABELS = { today: 'Today', week: 'This week', month: 'This month' };
+  var WHEN_ORDER = ['today', 'week', 'month'];
+  var QUESTIONS = [
+    { id: 'cat-primary', group: 'cat', when: 'today', label: 'Primary category matches your top loss type', tip: 'Open your profile as a customer. If water damage is most of your revenue, make that the primary category and list fire, mold and storm as additional categories.' },
+    { id: 'cat-name', group: 'cat', when: 'today', label: 'Name is the real business name, no keywords', tip: 'Keyword-stuffed names such as “Water Damage Dallas Pros” can lose the profile. Use the name on your vans, invoices and signage.' },
+    { id: 'cat-address', group: 'cat', when: 'today', label: 'Address or service-area setup matches how customers reach you', tip: 'A staffed office should show its address. If crews drive to customers from a home or yard, hide the address and list the cities you serve instead.' },
+    { id: 'cat-contact', group: 'cat', when: 'today', label: 'Phone and hours are accurate, with 24/7 shown if you offer it', tip: 'Use a number that rings to a person or dispatcher, update holiday hours, and only mark 24/7 emergency availability where it is true.' },
+    { id: 'cat-nap', group: 'cat', when: 'week', label: 'Name, address and phone match your website and invoices exactly', tip: 'Google cross-checks your profile against your site and other listings. Pick one format for the business name, one address and one main phone number, and use them everywhere.' },
+
+    { id: 'svc-desc', group: 'svc', when: 'week', label: 'Description names loss types, service area and insurance help', tip: 'The description allows 750 characters. Name the losses you restore, the cities you cover and that you work with insurance claims, in plain sentences.' },
+    { id: 'svc-list', group: 'svc', when: 'week', label: 'Every loss type you handle is listed as a service', tip: 'Add water damage restoration, fire and smoke restoration, mold remediation, storm damage, sewage cleanup and reconstruction. Skip services you do not want calls for.' },
+    { id: 'svc-emergency', group: 'svc', when: 'today', label: 'Emergency or 24-hour availability is marked where true', tip: 'Use the emergency service or hours settings for response you actually offer. Owners searching at 2 a.m. look for exactly this.' },
+    { id: 'svc-areas', group: 'svc', when: 'week', label: 'Service areas list the cities you really cover', tip: 'Match service areas to the cities in your website copy. Covering fifty random towns dilutes trust and brings calls you will not take.' },
+    { id: 'svc-natural', group: 'svc', when: 'week', label: 'Description reads naturally, with no keyword lists or city stuffing', tip: 'Write sentences the way you would explain your service to a neighbour. A comma-separated list of cities or “best water damage restoration near me” can get the description rejected or the profile suspended.' },
+
+    { id: 'rev-count', group: 'rev', when: 'month', label: 'You have 25 or more Google reviews', tip: 'Ask every happy job for a review the day you finish. Twenty-five is a practitioner target where a profile looks established to someone comparing three companies, not a Google rule.' },
+    { id: 'rev-rating', group: 'rev', when: 'month', label: 'Your rating is 4.5 stars or higher', tip: 'Reply to negatives quickly and fix the cause. Keep asking happy customers so one bad review does not sit at the top.' },
+    { id: 'rev-flow', group: 'rev', when: 'month', label: 'You get at least 3 new reviews in most months', tip: 'Make a review ask part of every job close-out. Text or email the review link from your profile. Recent reviews carry more weight with customers than old ones.' },
+    { id: 'rev-reply', group: 'rev', when: 'week', label: 'You reply to every review within 7 days', tip: 'Thank positive reviewers by name and job type. Answer negatives calmly with what you fixed and an off-line contact. Do not argue in public.' },
+    { id: 'rev-ask', group: 'rev', when: 'week', label: 'You have a repeatable way to ask every happy customer for a review', tip: 'Put the review short link in your job close-out checklist or dispatch software so the ask happens on every job, not only when someone remembers.' },
+
+    { id: 'photo-count', group: 'content', when: 'week', label: 'You have 20 or more photos on the profile', tip: 'Mix exterior, team, vans, equipment and job photos. Twenty is a practical target, not a Google rule.' },
+    { id: 'photo-real', group: 'content', when: 'week', label: 'Photos show real jobs, not stock images and the logo alone', tip: 'Captions help: “Water extraction, Plano TX” or “Containment on a mold job, Frisco”. Keep images professional; skip anything gruesome or identifying a customer’s home.' },
+    { id: 'photo-recent', group: 'content', when: 'month', label: 'You added new photos in the last 30 days', tip: 'Add two or three fresh job photos each month. New photos signal an active profile and show customers current work.' },
+    { id: 'posts-recent', group: 'content', when: 'week', label: 'You have posted on the profile in the last 30 days', tip: 'Post a storm or freeze reminder, a finished job photo or a review thank-you. Weekly is ideal; monthly is the minimum target here.' },
+    { id: 'qa-owner', group: 'content', when: 'month', label: 'The Q&A has at least 5 questions answered by you or your team', tip: 'Post the questions customers really ask (cost, insurance, timing, mold) from your team and answer them as the owner. You may seed questions; do not pretend to be a customer.' },
+
+    { id: 'tech-website', group: 'tech', when: 'today', label: 'Website link points to your current restoration site', tip: 'Link to the homepage or main service page on the site you actually maintain, and tap it on a phone to make sure it loads.' },
+    { id: 'tech-quote', group: 'tech', when: 'today', label: 'Quote or appointment link is set and works', tip: 'Send appointment links to your estimate form, not a contact page that goes nowhere. Test it on a phone every month.' },
+    { id: 'tech-access', group: 'tech', when: 'today', label: 'You own the verified profile, not an old agency', tip: 'Check who has Owner and Manager access. Remove stale accounts and keep the verification email and phone number current.' },
+    { id: 'tech-perf', group: 'tech', when: 'week', label: 'You checked GBP Performance in the last 30 days', tip: 'Look at Calls and Website clicks. Calls matter most for restoration. If website clicks rise but calls do not, check your phone number and how fast you answer.' },
+    { id: 'tech-track', group: 'tech', when: 'month', label: 'You use a tracked phone number or tagged website link to measure Google calls', tip: 'A UTM-tagged website link or a call-tracking number shows which calls started on Google. If you use call tracking, make sure the tracked number is also what appears on the profile.' }
+  ];
+  var Q_BY_ID = {};
+  QUESTIONS.forEach(function (q) { Q_BY_ID[q.id] = q; });
+  var ANSWERS = {};
+  var URL_ORDER = QUESTIONS.map(function (q) { return q.id; });
+  var CODE_TO_A = { y: 'yes', n: 'no', u: 'unsure' };
+  var A_TO_CODE = { yes: 'y', no: 'n', unsure: 'u' };
+  var EXAMPLE_PROFILE = {
+    name: 'Example Restoration',
+    url: 'https://restorationtest.xyz',
+    maps: '',
+    loss: 'water',
+    area: 'Sample City, TX',
+    phone: '+1 555 555 0100'
+  };
+  var PROFILE_PARAMS = ['n', 'u', 'm', 't', 'c', 'p'];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var isEmbed = /[?&]embed=1\b/.test(location.search);
+  if (isEmbed) document.body.classList.add('is-embed');
+  var checklist = $('checklist');
+
+  function bandFor(score) {
+    if (score >= 80) return { label: 'Map-ready', tone: 'good', sub: 'Solid profile. Keep reviews, photos and posts flowing.' };
+    if (score >= 50) return { label: 'Leaks to fix', tone: 'mid', sub: 'The foundation is there. Work the fixes below in order.' };
+    return { label: 'Big gaps', tone: 'low', sub: 'Start with the first fixes, then re-run the check.' };
+  }
+
+  function readProfile() {
+    var lossKey = $('gbp-loss').value;
+    return {
+      name: $('gbp-name').value.trim(),
+      url: $('gbp-url').value.trim(),
+      maps: $('gbp-maps').value.trim(),
+      loss: LOSS_LABELS[lossKey] ? lossKey : 'water',
+      area: $('gbp-area').value.trim(),
+      phone: $('gbp-phone').value.trim()
+    };
+  }
+  function loadExampleProfile() {
+    $('gbp-name').value = EXAMPLE_PROFILE.name;
+    $('gbp-url').value = EXAMPLE_PROFILE.url;
+    $('gbp-maps').value = EXAMPLE_PROFILE.maps;
+    $('gbp-loss').value = EXAMPLE_PROFILE.loss;
+    $('gbp-area').value = EXAMPLE_PROFILE.area;
+    $('gbp-phone').value = EXAMPLE_PROFILE.phone;
+  }
+  function clearProfile() {
+    ['gbp-name', 'gbp-url', 'gbp-maps', 'gbp-area', 'gbp-phone'].forEach(function (id) { $(id).value = ''; });
+    $('gbp-loss').value = 'water';
+  }
+
+  function compute() {
+    var answered = 0, yes = 0;
+    var groups = {};
+    GROUPS.forEach(function (g) { groups[g.key] = { yes: 0, answered: 0 }; });
+    var missed = [];
+    URL_ORDER.forEach(function (id) {
+      var a = ANSWERS[id];
+      var q = Q_BY_ID[id];
+      if (a) { answered += 1; groups[q.group].answered += 1; }
+      if (a === 'yes') { yes += 1; groups[q.group].yes += 1; }
+      else if (a === 'no' || a === 'unsure') missed.push({ q: q, a: a });
+    });
+    return { answered: answered, yes: yes, score: yes * POINTS, groups: groups, missed: missed, total: QUESTIONS.length };
+  }
+
+  function syncButtons() {
+    Array.prototype.forEach.call(checklist.querySelectorAll('.seg-btn'), function (btn) {
+      var qid = btn.getAttribute('data-q');
+      var val = btn.getAttribute('data-a');
+      btn.setAttribute('aria-pressed', ANSWERS[qid] === val ? 'true' : 'false');
+    });
+    QUESTIONS.forEach(function (q) {
+      var card = checklist.querySelector('.q[data-q="' + q.id + '"]');
+      if (!card) return;
+      var tip = card.querySelector('.q-tip');
+      if (tip) tip.hidden = !(ANSWERS[q.id] === 'no' || ANSWERS[q.id] === 'unsure');
+    });
+  }
+
+  function renderProfileLine() {
+    var prof = readProfile();
+    var pl = $('profile-line');
+    if (!(prof.name || prof.area || prof.url || prof.phone)) { pl.hidden = true; pl.textContent = ''; return; }
+    pl.textContent = '';
+    if (prof.name) {
+      var st = document.createElement('strong');
+      st.textContent = prof.name;
+      pl.appendChild(st);
+      pl.appendChild(document.createTextNode(' · '));
+    }
+    var bits = [LOSS_LABELS[prof.loss]];
+    if (prof.area) bits.push(prof.area);
+    var host = '';
+    if (prof.url) {
+      try { host = new URL(/^https?:\/\//i.test(prof.url) ? prof.url : 'https://' + prof.url).hostname.replace(/^www\./, ''); }
+      catch (e) { host = prof.url; }
+    }
+    if (host) bits.push(host);
+    if (prof.phone) bits.push(prof.phone);
+    pl.appendChild(document.createTextNode(bits.join(' · ')));
+    pl.hidden = false;
+  }
+
+  function render() {
+    var s = compute();
+    var ring = $('score-ring');
+    var C = 2 * Math.PI * 45;
+    var dash = (s.score / 100) * C;
+
+    $('progress').textContent = s.answered + ' of ' + s.total + ' answered';
+    $('ring-val').setAttribute('stroke-dasharray', dash.toFixed(2) + ' ' + C.toFixed(2));
+    renderProfileLine();
+
+    if (s.answered === 0) {
+      $('score-num').textContent = '—';
+      ring.className = 'ring tone-low';
+      $('band-title').textContent = 'Start the check';
+      $('band-sub').textContent = 'Answer the 25 questions on the left. Most owners finish in about 4 minutes.';
+    } else {
+      var band = bandFor(s.score);
+      $('score-num').textContent = String(s.score);
+      ring.className = 'ring tone-' + band.tone;
+      $('band-title').textContent = band.label;
+      var sub = s.yes + ' of ' + s.total + ' checks passed';
+      if (s.answered < s.total) sub += ' · ' + (s.total - s.answered) + ' not answered yet';
+      sub += '. ' + band.sub;
+      $('band-sub').textContent = sub;
+    }
+
+    GROUPS.forEach(function (g) {
+      var d = s.groups[g.key];
+      var pts = d.yes * POINTS;
+      var pct = pts / 20 * 100;
+      var tone = pct >= 80 ? 'good' : pct >= 50 ? 'mid' : 'low';
+      var catRow = document.querySelector('.cat[data-cat="' + g.key + '"]');
+      if (catRow) catRow.className = 'cat tone-' + tone;
+      var bar = $('bar-' + g.key);
+      if (bar) bar.style.width = pct + '%';
+      var ptsEl = $('pts-' + g.key);
+      if (ptsEl) ptsEl.textContent = pts + '/20';
+      var grpHead = $('grp-' + g.key);
+      if (grpHead) grpHead.textContent = d.yes + '/5';
+    });
+
+    var fixList = $('fix-list');
+    var fixPrompt = $('fix-prompt');
+    var moreNote = $('more-note');
+    fixList.textContent = '';
+    moreNote.hidden = true;
+    var missed = s.missed;
+    var shown = missed.slice(0, 5);
+    if (s.answered === 0) {
+      fixPrompt.hidden = false;
+      fixPrompt.textContent = 'Answer the questions to build your prioritized fix list.';
+    } else if (!missed.length) {
+      if (s.answered < s.total) {
+        fixPrompt.hidden = false;
+        fixPrompt.textContent = 'No gaps flagged so far. Answer the remaining ' + (s.total - s.answered) + ' questions to complete the check.';
+      } else {
+        fixPrompt.hidden = true;
+        fixPrompt.textContent = '';
+        fixList.appendChild(makeEl('li', 'fix-empty', 'Nothing flagged. Re-check quarterly and after every storm or freeze season.'));
+      }
+    } else {
+      fixPrompt.hidden = true;
+      fixPrompt.textContent = '';
+      shown.forEach(function (m, i) {
+        var li = document.createElement('li');
+        li.className = 'fix-item';
+        var num = document.createElement('span');
+        num.className = 'fix-num'; num.textContent = String(i + 1);
+        var body = document.createElement('div');
+        body.className = 'fix-body';
+        var strong = document.createElement('strong');
+        var lbl = document.createElement('span');
+        lbl.className = 'fix-label';
+        lbl.textContent = m.q.label;
+        strong.appendChild(lbl);
+        var chip = document.createElement('span');
+        chip.className = 'fix-when';
+        chip.textContent = WHEN_LABELS[m.q.when];
+        strong.appendChild(chip);
+        if (m.a === 'unsure') strong.appendChild(document.createTextNode(' (check this)'));
+        var span = document.createElement('span');
+        span.textContent = m.q.tip;
+        body.appendChild(strong); body.appendChild(span);
+        li.appendChild(num); li.appendChild(body);
+        fixList.appendChild(li);
+      });
+      if (missed.length > shown.length) {
+        moreNote.hidden = false;
+        moreNote.textContent = 'Plus ' + (missed.length - shown.length) + ' more flagged item' + (missed.length - shown.length === 1 ? '' : 's') + '. Copy the summary for the full list and 30-day plan.';
+      }
+    }
+
+    clearTimeout(render._t);
+    render._t = setTimeout(function () {
+      if (s.answered === 0) { $('live-summary').textContent = 'No answers yet. Score not calculated.'; return; }
+      var b = bandFor(s.score);
+      var txt = 'Score ' + s.score + ' out of 100. ' + b.label + '. ' + s.yes + ' of ' + s.total + ' checks passed.';
+      if (missed.length) txt += ' First fix: ' + missed[0].q.label + ' (' + WHEN_LABELS[missed[0].q.when] + ').';
+      $('live-summary').textContent = txt;
+    }, 600);
+
+    scheduleUrl();
+  }
+
+  function makeEl(tag, cls, text) {
+    var el = document.createElement(tag);
+    el.className = cls;
+    el.textContent = text;
+    return el;
+  }
+
+  function encode() {
+    return URL_ORDER.map(function (id) { return A_TO_CODE[ANSWERS[id]] || '_'; }).join('');
+  }
+  function applyCode(code) {
+    if (!code) return;
+    code = String(code).toLowerCase();
+    if (code.length !== URL_ORDER.length) return;
+    URL_ORDER.forEach(function (id, i) {
+      var a = CODE_TO_A[code.charAt(i)];
+      if (a) ANSWERS[id] = a; else delete ANSWERS[id];
+    });
+  }
+
+  function profileQueryPairs() {
+    var prof = readProfile();
+    var pairs = [];
+    if (prof.name) pairs.push(['n', prof.name]);
+    if (prof.url) pairs.push(['u', prof.url]);
+    if (prof.maps) pairs.push(['m', prof.maps]);
+    if (prof.loss !== 'water') pairs.push(['t', prof.loss]);
+    if (prof.area) pairs.push(['c', prof.area]);
+    if (prof.phone) pairs.push(['p', prof.phone]);
+    return pairs;
+  }
+  function queryString(includeAnswers) {
+    var parts = profileQueryPairs().map(function (kv) {
+      return encodeURIComponent(kv[0]) + '=' + encodeURIComponent(kv[1]);
+    });
+    if (includeAnswers) parts.push('a=' + encode());
+    return parts.join('&');
+  }
+  function shareUrl() {
+    var base = location.href.split('#')[0].split('?')[0];
+    return base + '?' + queryString(true);
+  }
+
+  var urlTimer = null;
+  function scheduleUrl() {
+    if (isEmbed) return;
+    clearTimeout(urlTimer);
+    urlTimer = setTimeout(function () {
+      try {
+        var qs = queryString(true);
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+      } catch (e) {}
+    }, 350);
+  }
+
+  checklist.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.seg-btn') : null;
+    if (!btn) return;
+    var qid = btn.getAttribute('data-q');
+    var val = btn.getAttribute('data-a');
+    if (!qid || !val) return;
+    if (ANSWERS[qid] === val) delete ANSWERS[qid]; else ANSWERS[qid] = val;
+    syncButtons();
+    render();
+  });
+
+  ['gbp-name', 'gbp-url', 'gbp-maps', 'gbp-loss', 'gbp-area', 'gbp-phone'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  $('clear-profile').addEventListener('click', function () {
+    clearProfile();
+    render();
+    setStatus('Profile fields cleared. Placeholder text shows in the inputs.');
+  });
+
+  $('reset').addEventListener('click', function () {
+    ANSWERS = {};
+    syncButtons();
+    render();
+    setStatus('All answers cleared.');
+  });
+
+  function setStatus(msg) {
+    var el = $('copy-status');
+    el.textContent = msg;
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.textContent = ''; }, 4500);
+  }
+
+  function copyText(text, done) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove(); done(ok);
+    }
+  }
+
+  $('copy-link').addEventListener('click', function () {
+    var url = shareUrl();
+    copyText(url, function (ok) {
+      setStatus(ok ? 'Result link copied — it includes your answers and profile details.' : 'Could not copy automatically. Copy this page address: ' + url);
+    });
+  });
+
+  function summaryText() {
+    var s = compute();
+    var prof = readProfile();
+    var lines = [];
+    lines.push('Google Business Profile health check — restoration company');
+    if (prof.name) lines.push('Business: ' + prof.name);
+    lines.push('Main loss type: ' + LOSS_LABELS[prof.loss]);
+    if (prof.area) lines.push('Service area: ' + prof.area);
+    if (prof.url) lines.push('Website: ' + prof.url);
+    if (prof.maps) lines.push('Google Business Profile link: ' + prof.maps);
+    if (prof.phone) lines.push('Phone: ' + prof.phone);
+    lines.push('Score: ' + s.score + '/100' + (s.answered ? ' (' + bandFor(s.score).label + ')' : ' (not answered yet)'));
+    lines.push(s.yes + ' of ' + s.total + ' checks passed · ' + s.answered + ' answered');
+    lines.push('');
+    GROUPS.forEach(function (g) {
+      var d = s.groups[g.key];
+      lines.push(g.label + ': ' + (d.yes * POINTS) + '/20');
+      QUESTIONS.filter(function (q) { return q.group === g.key; }).forEach(function (q) {
+        var a = ANSWERS[q.id] || 'unanswered';
+        lines.push('  [' + a.toUpperCase() + '] ' + q.label);
+        if (a === 'no' || a === 'unsure') lines.push('     Fix (' + WHEN_LABELS[q.when] + '): ' + q.tip);
+      });
+    });
+    if (s.missed.length) {
+      lines.push('');
+      lines.push('30-day fix plan:');
+      WHEN_ORDER.forEach(function (w) {
+        var items = s.missed.filter(function (m) { return m.q.when === w; });
+        if (items.length) lines.push('  ' + WHEN_LABELS[w] + ': ' + items.map(function (m) { return m.q.label; }).join('; '));
+      });
+    }
+    lines.push('');
+    lines.push('Self-assessment from the Restoration SEO Agency GBP checker. Not affiliated with Google; not official ranking factors.');
+    lines.push('Full results: ' + shareUrl());
+    return lines.join('\n');
+  }
+
+  $('copy-summary').addEventListener('click', function () {
+    copyText(summaryText(), function (ok) {
+      setStatus(ok ? 'Summary copied as text.' : 'Could not copy. Select the page content and copy manually.');
+    });
+  });
+
+  $('print-btn').addEventListener('click', function () { window.print(); });
+
+  // Boot
+  var p = new URLSearchParams(location.search);
+  if (p.has('a')) applyCode(p.get('a'));
+  var hasProfileParams = PROFILE_PARAMS.some(function (k) { return p.has(k); });
+  if (hasProfileParams) {
+    if (p.has('n')) $('gbp-name').value = p.get('n');
+    if (p.has('u')) $('gbp-url').value = p.get('u');
+    if (p.has('m')) $('gbp-maps').value = p.get('m');
+    if (p.has('t') && LOSS_LABELS[p.get('t')]) $('gbp-loss').value = p.get('t');
+    if (p.has('c')) $('gbp-area').value = p.get('c');
+    if (p.has('p')) $('gbp-phone').value = p.get('p');
+  } else {
+    loadExampleProfile();
+  }
+  syncButtons();
+  render();
+
+  /* Exposed for the local QA harness. */
+  window.__rsaGbpState = function () { return { answers: Object.assign({}, ANSWERS), profile: readProfile(), summary: compute() }; };
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://restorationseoagency.com/tools/gbp-checker/#app",
+      "name": "Google Business Profile Health Check for Restoration Companies",
+      "url": "https://restorationseoagency.com/tools/gbp-checker/",
+      "description": "Free self-assessment that scores a restoration company's Google Business Profile out of 100 across 25 checks: categories and basics, services and description, reviews, photos, posts, Q&A, links and access, with a 30-day fix plan.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "25 Google Business Profile checks for restoration companies",
+        "Custom profile details that personalise the report",
+        "Fixes tagged Today, This week or This month",
+        "Score out of 100 with category breakdown",
+        "Prioritized fix list with plain-English tips",
+        "Shareable result link and copyable summary",
+        "Embeddable on other websites"
+      ],
+      "publisher": { "@id": "https://restorationseoagency.com/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://restorationseoagency.com/tools/gbp-checker/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is the Google Business Profile score calculated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Twenty-five checks across five areas: categories and basics, services and description, reviews, photos/posts/Q&A, and links and access. Each yes answer is worth 4 points for a score out of 100. A no or not sure answer scores zero and appears in your fix list." }
+        },
+        {
+          "@type": "Question",
+          "name": "Are these official Google ranking factors?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Google does not publish a ranking formula for the local pack or Maps. These checks are profile-completeness, trust and conversion practices that restoration owners can control. The thresholds (25 reviews, 20 photos, 3 new reviews a month, 5 Q&As) are practitioner targets, not Google rules. This tool is not affiliated with Google." }
+        },
+        {
+          "@type": "Question",
+          "name": "How many Google reviews should a restoration company have?",
+          "acceptedAnswer": { "@type": "Answer", "text": "There is no official number. This check uses 25 or more as the target because that is where a profile looks established to a homeowner comparing three companies. A steady flow of new reviews matters more than a one-time burst, so ask after every completed job." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does 24/7 emergency response matter on a Google Business Profile?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Water and fire losses are urgent searches, often at night or on a weekend. When hours, emergency services and a working phone number line up, the profile makes sense to a panicked owner. Inconsistent hours or a phone that rings out send that owner to the next listing." }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should I run this check?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Quarterly, after storm or freeze season, and after any change to your phone number, address, website or review process. Use the Copy result link button to save your answers and compare next time." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the tool store my business details?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The business name, website, phone, service area and loss type stay in your browser and only label the report and copied summary. The Copy result link button puts them in the page address with your answers so the shared link reopens the same report." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

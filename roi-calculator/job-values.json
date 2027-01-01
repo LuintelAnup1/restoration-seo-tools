@@ -1,0 +1,447 @@
+{
+  "schema_version": 1,
+  "last_validated": "2027-01-01",
+  "review_cadence_days": 90,
+  "max_source_age_months": 24,
+  "drift_threshold_pct": 10,
+  "rounding_usd": 500,
+  "consensus_rule": "Median of each core guide's central estimate (stated national average, or midpoint of its headline average range), using Angi, HomeGuide and Fixr guides updated in the last 24 months, rounded to the nearest $500. Other guides are checked as cross-checks and are not part of the median.",
+  "types": {
+    "water": {
+      "label": "Water damage",
+      "value": 4000,
+      "confidence": "High",
+      "note": "Core guides range $3,000 to $4,000."
+    },
+    "fire": {
+      "label": "Fire & smoke",
+      "value": 13000,
+      "confidence": "High",
+      "note": "Angi's average is pulled up by large structural fires; core guides range $11,900 to $27,477."
+    },
+    "mold": {
+      "label": "Mold remediation",
+      "value": 3500,
+      "confidence": "High",
+      "note": "Core guides range $2,370 to $3,750."
+    },
+    "storm": {
+      "label": "Storm damage",
+      "value": 9000,
+      "confidence": "Medium",
+      "note": "Two core guides only (Fixr $5,200, Angi $12,300); scope varies widely."
+    },
+    "sewage": {
+      "label": "Sewage / biohazard",
+      "value": 4500,
+      "confidence": "Medium",
+      "note": "Fixr biohazard cleanup $4,000 and HomeGuide multi-room sewage backup midpoint $5,000."
+    },
+    "rebuild": {
+      "label": "Reconstruction",
+      "value": 20000,
+      "confidence": "Placeholder",
+      "note": "No published national average for partial rebuilds. Set your own average."
+    }
+  },
+  "sources": [
+    {
+      "id": "angi-water",
+      "loss": "water",
+      "publisher": "Angi",
+      "core": true,
+      "url": "https://www.angi.com/articles/how-much-does-it-cost-repair-water-damage.htm",
+      "updated": "2026-09-11",
+      "value": 3904,
+      "range": [
+        1409,
+        6400
+      ],
+      "metric": "stated_average",
+      "verify": "manual",
+      "note": "National average, Sep 2026; most jobs $1,409-$6,400.",
+      "last_verified": "2027-01-01"
+    },
+    {
+      "id": "homeguide-water",
+      "loss": "water",
+      "publisher": "HomeGuide",
+      "core": true,
+      "url": "https://homeguide.com/costs/water-damage-restoration-cost",
+      "updated": "2026-02-06",
+      "value": 4000,
+      "range": [
+        2000,
+        6000
+      ],
+      "metric": "average_range_midpoint",
+      "verify": "direct",
+      "extract": {
+        "patterns": [
+          "Water damage restoration costs \\$([\\d,]+) to \\$([\\d,]+) on average"
+        ]
+      },
+      "note": "Average range $2,000-$6,000.",
+      "last_verified": "2027-01-01"
+    },
+    {
+      "id": "fixr-water",
+      "loss": "water",
+      "publisher": "Fixr",
+      "core": true,
+      "url": "https://www.fixr.com/costs/water-damage-restoration",
+      "updated": "2025-01-31",
+      "value": 3000,
+      "range": [
+        1200,
+        5000
+      ],
+      "metric": "stated_average",
+      "verify": "jina",
+      "extract": {
+        "patterns": [
+          "National average cost\\s*\\$([\\d,]+)"
+        ]
+      },
+      "note": "National average $3,000, average range $1,200-$5,000.",
+      "last_verified": "2027-01-01"
+    },
+    {
+      "id": "todayshomeowner-water",
+      "loss": "water",
+      "publisher": "Today's Homeowner",
+      "core": false,
+      "url": "https://todayshomeowner.com/cleaning/cost/water-damage-restoration-cost",
+      "updated": "2025-09-03",
+      "value": 3650,
+      "range": [
+        1300,
+        6000
+      ],
+      "metric": "typical_range_midpoint",
+      "verify": "direct",
+      "extract": {
+        "patterns": [
+          "most homeowners spend (?:between )?\\$([\\d,]+) (?:and|to) \\$([\\d,]+)"
+        ]
+      },
+      "note": "Cross-check: most homeowners spend $1,300-$6,000.",
+      "last_verified": "2027-01-01"
+    },
+    {
+      "id": "angi-fire",
+      "loss": "fire",
+      "publisher": "Angi",
+      "core": true,
+      "url": "https://www.angi.com/articles/how-much-does-fire-damage-restoration-cost.htm",
+      "updated": "2026-09-25",
+      "value": 27477,
+      "range": [
+        3083,
+        52031
+      ],
+      "metric": "stated_average",
+      "verify": "manual",
+      "note": "National average from 305 verified projects; skewed by large structural fires.",
+      "last_verified": "2027-01-01"
+    },
+    {
+      "id": "homeguide-fire",
+      "loss": "fire",
+      "publisher": "HomeGuide",
+      "core": true,
+      "url": "https://homeguide.com/costs/fire-damage-restoration-cost",
+      "updated": "2025-12-01",
+      "value": 13000,
+      "range": [
+        8000,
+        18000
+      ],
+      "metric": "average_range_midpoint",
+      "verify": "direct",
+      "extract": {
+        "patterns": [
+          "per square foot, or \\$([\\d,]+) to \\$([\\d,]+) on average"
+        ]
+      },
+      "note": "Average range $8,000-$18,000.",
+      "last_verified": "2027-01-01"
+    },
+    {
+      "id": "fixr-fire",
+      "loss": "fire",
+      "publisher": "Fixr",
+      "core": true,
+      "url": "https://www.fixr.com/costs/fire-damage-recovery",
+      "updated": "2025-01-31",
+      "value": 11900,
+      "range": [
+        3000,
+        40000
+      ],
+      "metric": "stated_average",
+      "verify": "jina",
+      "extract": {
+        "patterns": [
+          "The average price is (?:\\*\\*)?\\$([\\d,]+)"
+        ]
+      },
+      "note": "National average $11,900, range $3,000-$40,000.",
+      "last_verified": "2027-01-01"
+    },
+    {
+      "id": "lawnstarter-fire",
+      "loss": "fire",
+      "publisher": "LawnStarter",
+      "core": false,
+      "url": "https://www.lawnstarter.com/blog/cost/fire-and-smoke-restoration-price/",
+      "updated": "2026-12-28",
+      "value": 20470,
+      "range": [
+        2900,
+        38325
+      ],
+      "metric": "stated_average",
+      "verify": "direct",
+      "extract": {
+        "patterns": [
+          "homeowner spends \\$([\\d,]+) to restore their home"
+        ]
+      },
+      "note": "Cross-check: average $20,470.",
+      "last_verified": "2027-01-01"
+    },
+    {
+      "id": "angi-mold",
+      "loss": "mold",
+      "publisher": "Angi",
+      "core": true,
+      "url": "https://www.angi.com/articles/how-much-does-mold-remediation-service-cost.htm",
+      "updated": "2026-10-29",
+      "value": 2370,
+      "range": [
+        1223,
+        3758
+      ],
+      "metric": "stated_average",
+      "verify": "manual",
+      "note": "National average from 7,940 verified projects; most pay $1,223-$3,758.",
+      "last_verified": "2027-01-01"
+    },
+    {
+      "id": "homeguide-mold",
+      "loss": "mold",
+      "publisher": "HomeGuide",
+      "core": true,
+      "url": "https://homeguide.com/costs/mold-removal-cost",
+      "updated": "2026-02-05",
+      "value": 3750,
+      "range": [
+        1500,
+        6000
+      ],
+      "metric": "average_range_midpoint",
+      "verify": "direct",
+      "extract": {
+        "patterns": [
+          "\\$15 to \\$30 per square foot or \\$([\\d,]+) to \\$([\\d,]+) on average"
+        ]
+      },
+      "note": "Average range $1,500-$6,000.",
+      "last_verified": "2027-01-01"
+    },
+    {
+      "id": "fixr-mold",
+      "loss": "mold",
+      "publisher": "Fixr",
+      "core": true,
+      "url": "https://www.fixr.com/costs/mold-remediation",
+      "updated": "2025-08-29",
+      "value": 3500,
+      "range": [
+        1500,
+        9000
+      ],
+      "metric": "stated_average",
+      "verify": "jina",
+      "extract": {
+        "patterns": [
+          "National average cost\\s*\\$([\\d,]+)"
+        ]
+      },
+      "note": "National average $3,500, average range $1,500-$9,000.",
+      "last_verified": "2027-01-01"
+    },
+    {
+      "id": "angi-storm",
+      "loss": "storm",
+      "publisher": "Angi",
+      "core": true,
+      "url": "https://www.angi.com/articles/how-much-does-repairing-storm-or-wind-damage-cost.htm",
+      "updated": "2026-10-16",
+      "value": 12300,
+      "range": [
+        2632,
+        22127
+      ],
+      "metric": "stated_average",
+      "verify": "manual",
+      "note": "National average from 368 verified projects; most pay $2,632-$22,127.",
+      "last_verified": "2027-01-01"
+    },
+    {
+      "id": "fixr-storm",
+      "loss": "storm",
+      "publisher": "Fixr",
+      "core": true,
+      "url": "https://www.fixr.com/costs/storm-damage-recovery",
+      "updated": "2025-01-31",
+      "value": 5200,
+      "range": [
+        3000,
+        7000
+      ],
+      "metric": "stated_average",
+      "verify": "jina",
+      "extract": {
+        "patterns": [
+          "National average cost\\s*\\$([\\d,]+)"
+        ]
+      },
+      "note": "National average $5,200, average range $3,000-$7,000.",
+      "last_verified": "2027-01-01"
+    },
+    {
+      "id": "ushomecosts-storm",
+      "loss": "storm",
+      "publisher": "US Home Costs",
+      "core": false,
+      "url": "https://ushomecosts.com/guides/storm-damage-repair-cost",
+      "updated": "2026-12-07",
+      "value": 9000,
+      "range": [
+        3000,
+        15000
+      ],
+      "metric": "typical_range_midpoint",
+      "verify": "direct",
+      "extract": {
+        "patterns": [
+          "Typical planning range \\$([\\d,]+) to \\$([\\d,]+)"
+        ]
+      },
+      "note": "Cross-check: typical planning range $3,000-$15,000.",
+      "last_verified": "2027-01-01"
+    },
+    {
+      "id": "mrrestore-storm",
+      "loss": "storm",
+      "publisher": "Mr. Restore",
+      "core": false,
+      "url": "https://mrrestore.com/storm-damage-restoration-cost",
+      "updated": "2026-12-01",
+      "value": 6250,
+      "range": [
+        2500,
+        10000
+      ],
+      "metric": "typical_range_midpoint",
+      "verify": "direct",
+      "extract": {
+        "patterns": [
+          "most residential projects averaging \\$([\\d,]+)[^0-9$]{1,4}\\$([\\d,]+)"
+        ]
+      },
+      "note": "Cross-check: regional contractor (DFW/OKC), most projects $2,500-$10,000.",
+      "last_verified": "2027-01-01"
+    },
+    {
+      "id": "homeguide-sewage",
+      "loss": "sewage",
+      "publisher": "HomeGuide",
+      "core": true,
+      "url": "https://homeguide.com/costs/sewage-cleanup-cost",
+      "updated": "2025-08-22",
+      "value": 5000,
+      "range": [
+        3000,
+        7000
+      ],
+      "metric": "scenario_range_midpoint",
+      "verify": "direct",
+      "extract": {
+        "patterns": [
+          "Medium backup \\(multiple rooms\\) \\$([\\d,]+) [\\u2013-] \\$([\\d,]+)"
+        ]
+      },
+      "note": "Scenario midpoint: medium backup (multiple rooms) $3,000-$7,000; the guide does not publish a single national average.",
+      "last_verified": "2027-01-01"
+    },
+    {
+      "id": "fixr-biohazard",
+      "loss": "sewage",
+      "publisher": "Fixr",
+      "core": true,
+      "url": "https://www.fixr.com/costs/biohazard-cleanup",
+      "updated": "2025-01-31",
+      "value": 4000,
+      "range": [
+        3000,
+        5000
+      ],
+      "metric": "stated_average",
+      "verify": "jina",
+      "extract": {
+        "patterns": [
+          "National average cost\\s*\\$([\\d,]+)"
+        ]
+      },
+      "note": "Biohazard cleanup national average $4,000, average range $3,000-$5,000.",
+      "last_verified": "2027-01-01"
+    },
+    {
+      "id": "ushomecosts-sewer",
+      "loss": "sewage",
+      "publisher": "US Home Costs",
+      "core": false,
+      "url": "https://ushomecosts.com/guides/sewer-backup-cleanup-cost",
+      "updated": "2026-12-06",
+      "value": 3250,
+      "range": [
+        1500,
+        5000
+      ],
+      "metric": "typical_range_midpoint",
+      "verify": "direct",
+      "extract": {
+        "patterns": [
+          "Typical planning range \\$([\\d,]+) to \\$([\\d,]+)"
+        ]
+      },
+      "note": "Cross-check: sewer backup cleanup typical planning range $1,500-$5,000.",
+      "last_verified": "2027-01-01"
+    },
+    {
+      "id": "sewagecleanupcost-sewage",
+      "loss": "sewage",
+      "publisher": "SewageCleanupCost",
+      "core": false,
+      "url": "https://sewagecleanupcost.com/",
+      "updated": "2026-01-01",
+      "value": 4500,
+      "range": [
+        2000,
+        10000
+      ],
+      "metric": "stated_average",
+      "verify": "direct",
+      "extract": {
+        "patterns": [
+          "most homeowners pay (?:about )?\\$([\\d,]+)"
+        ]
+      },
+      "note": "Cross-check: typical residential event, most pay about $4,500; page dated 2026 only.",
+      "last_verified": "2027-01-01"
+    }
+  ]
+}

@@ -1,0 +1,1227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restoration Schema Generator — LocalBusiness, Service &amp; FAQ JSON-LD</title>
+<meta name="description" content="Free JSON-LD generator for restoration companies. Build LocalBusiness, Service and FAQ schema for water, fire, mold and storm damage websites in one click.">
+<link rel="canonical" href="https://restorationseoagency.com/tools/schema-generator/">
+<!-- If you publish this tool somewhere else first (for example GitHub Pages), point canonical and og:url at that live URL until the page is added to restorationseoagency.com. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Restoration Schema Generator — LocalBusiness, Service &amp; FAQ JSON-LD">
+<meta property="og:description" content="Build valid restoration LocalBusiness, Service and FAQ schema in one click. Free, no signup, runs in your browser.">
+<meta property="og:url" content="https://restorationseoagency.com/tools/schema-generator/">
+<meta property="og:site_name" content="Restoration SEO Agency">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1a30">
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Manrope"; src: url("assets/fonts/manrope-latin.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+:root {
+  --ink: #0e1a30; --ink-2: #16243f; --paper: #f7f3ec; --cream: #fbf8f2; --white: #ffffff;
+  --coral: #f26a4f; --coral-bright: #ff8770; --coral-ink: #b54631; --coral-soft: #fcebe5;
+  --teal: #1f7a6b; --teal-dark: #145a4e; --teal-soft: #e4f1ed;
+  --amber: #e9a23b; --amber-soft: #fbf0d9; --amber-ink: #85560c;
+  --muted: #55637b; --muted-2: #7b879a;
+  --line: rgba(14, 26, 48, 0.12); --line-strong: rgba(14, 26, 48, 0.22);
+  --light-text: #c4cfe0; --light-muted: #9fb0c8; --light-line: rgba(255, 255, 255, 0.14);
+  --shadow-sm: 0 2px 10px rgba(14, 26, 48, 0.05);
+  --shadow-md: 0 18px 44px -20px rgba(14, 26, 48, 0.24);
+  --shadow-lg: 0 34px 70px -32px rgba(14, 26, 48, 0.38);
+  --font-display: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --wrap: 1120px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 520px at 85% -8%, rgba(242, 106, 79, 0.10), transparent 60%),
+    radial-gradient(900px 480px at -5% 12%, rgba(31, 122, 107, 0.09), transparent 60%),
+    var(--paper);
+  color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.62;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--teal-dark); }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+.site-header { padding: 20px 0; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; text-decoration: none; }
+.brand img { height: 38px; width: auto; display: block; }
+.nav { display: flex; align-items: center; gap: 20px; }
+.nav a { font-family: var(--font-display); font-weight: 700; font-size: 0.88rem; color: var(--ink); text-decoration: none; }
+.nav a:hover { color: var(--coral-ink); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 0 20px; border: 1.5px solid transparent; border-radius: 999px;
+  font-family: var(--font-display); font-size: 0.9rem; font-weight: 800; line-height: 1.2;
+  letter-spacing: -0.01em; text-align: center; text-decoration: none; cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, a:focus-visible {
+  outline: 3px solid #ffb7a6; outline-offset: 2px;
+}
+.btn--ink { background: var(--ink); color: var(--cream); }
+.btn--ink:hover { background: var(--ink-2); }
+.btn--coral { background: var(--coral-bright); color: var(--ink); }
+.btn--coral:hover { background: #ff9a85; }
+.btn--ghost-light { background: rgba(255, 255, 255, 0.04); color: var(--cream); border-color: rgba(255, 255, 255, 0.28); }
+.btn--ghost-light:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.5); }
+.btn--outline { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.btn--outline:hover { border-color: var(--ink); background: rgba(14, 26, 48, 0.04); }
+.btn--sm { min-height: 40px; padding: 0 16px; font-size: 0.82rem; }
+.nav a.btn { color: var(--cream); }
+.nav a.btn:hover { color: var(--cream); }
+
+.hero { padding: 34px 0 26px; text-align: center; }
+.kicker {
+  display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 7px 15px; border-radius: 999px;
+  background: var(--coral-soft); color: var(--coral-ink); font-family: var(--font-display); font-size: 0.74rem;
+  font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.hero h1 { margin: 0 auto 14px; max-width: 880px; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.1rem, 4.8vw, 3.4rem); line-height: 1.05; letter-spacing: -0.035em; }
+.hero p { margin: 0 auto; max-width: 680px; color: var(--muted); font-size: 1.06rem; }
+.hero .hero-note { margin-top: 12px; font-size: 0.85rem; color: var(--muted-2); }
+
+.calc { padding: 8px 0 30px; }
+.calc-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 22px; align-items: start; }
+.calc-grid > * { min-width: 0; }
+.panel { border-radius: 26px; padding: 28px; }
+.inputs { background: rgba(255, 255, 255, 0.8); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.panel-head h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
+.panel-head .hint-inline { font-size: 0.76rem; color: var(--muted-2); }
+.link-btn { background: none; border: 0; padding: 4px 2px; cursor: pointer; font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.link-btn:hover { color: var(--ink); }
+
+.fields { display: grid; gap: 15px; margin-top: 16px; }
+.field { display: block; margin: 0; }
+.field-label { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-family: var(--font-display); font-size: 0.9rem; font-weight: 800; letter-spacing: -0.01em; }
+.field-label .optional { font-family: var(--font-body); font-weight: 500; font-size: 0.76rem; color: var(--muted-2); }
+.field input[type="text"], .field input[type="url"], .field input[type="tel"], .field input[type="email"], .field input[type="time"], .field select, .field textarea {
+  width: 100%; min-height: 46px; padding: 10px 14px; border: 1.5px solid var(--line-strong); border-radius: 12px;
+  background: var(--white); color: var(--ink); font-family: var(--font-body); font-size: 0.95rem; font-weight: 500; line-height: 1.45;
+  appearance: none;
+}
+.field textarea { resize: vertical; min-height: 86px; }
+.field select {
+  cursor: pointer; padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5 7 7.5l6-6' fill='none' stroke='%230e1a30' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 15px center;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 3px rgba(242, 106, 79, 0.28); }
+.field .help { display: block; margin-top: 5px; font-size: 0.79rem; color: var(--muted); line-height: 1.45; }
+.field { min-width: 0; }
+.fields { grid-template-columns: minmax(0, 1fr); }
+.field-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.field-triple { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.75fr); gap: 14px; }
+.fs { border: 0; padding: 0; margin: 16px 0 0; min-width: 0; }
+.fs + .fs { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line); }
+.fs-legend { padding: 0; margin-bottom: 10px; font-family: var(--font-display); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--coral-ink); }
+.fs .fields { margin-top: 0; gap: 13px; }
+.form-note { margin: 6px 0 0; font-size: 0.78rem; color: var(--muted); }
+.hours { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: 8px; }
+.time-head, .hour-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1fr) 70px; align-items: center; gap: 8px; }
+.time-head { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted-2); padding: 0 2px; }
+.hour-row .day { font-family: var(--font-display); font-size: 0.83rem; font-weight: 700; }
+.hour-row input[type="time"] { min-height: 40px; padding: 6px 9px; font-size: 0.86rem; min-width: 0; width: 100%; }
+.toggle-row span { min-width: 0; }
+.faq-list { display: grid; gap: 10px; }
+.faq-item { border: 1px solid var(--line); border-radius: 14px; background: var(--cream); padding: 11px 12px 12px; display: grid; gap: 8px; }
+.faq-item-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.faq-item-num { font-family: var(--font-display); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--coral-ink); }
+.faq-remove { background: none; border: 0; padding: 2px 4px; cursor: pointer; font-family: var(--font-display); font-size: 0.74rem; font-weight: 700; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.faq-remove:hover { color: var(--coral-ink); }
+.faq-sub { display: block; margin-bottom: 4px; font-family: var(--font-display); font-size: 0.74rem; font-weight: 800; color: var(--ink); }
+.faq-item input[type="text"], .faq-item textarea { width: 100%; min-height: 40px; padding: 8px 11px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--white); color: var(--ink); font-family: var(--font-body); font-size: 0.9rem; font-weight: 500; line-height: 1.45; }
+.faq-item textarea { resize: vertical; min-height: 70px; }
+.faq-item input[type="text"]:focus, .faq-item textarea:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 3px rgba(242, 106, 79, 0.28); }
+.faq-add { align-self: flex-start; margin-top: 2px; }
+.closed-lbl { display: inline-flex; align-items: center; gap: 6px; font-size: 0.77rem; font-weight: 500; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.closed-lbl input { width: 15px; height: 15px; accent-color: var(--coral); }
+.hours.is-disabled { opacity: 0.42; }
+.hours.is-disabled .hour-row input { cursor: not-allowed; }
+
+.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.check { display: flex; align-items: flex-start; gap: 9px; padding: 9px 11px; border-radius: 12px; background: var(--cream); border: 1px solid var(--line); font-size: 0.86rem; font-weight: 500; cursor: pointer; }
+.check input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--coral); flex: none; }
+.toggle-row { display: flex; align-items: flex-start; gap: 9px; padding: 11px 13px; border-radius: 12px; background: var(--cream); border: 1px solid var(--line); font-size: 0.88rem; font-weight: 500; cursor: pointer; }
+.toggle-row input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--coral); flex: none; }
+
+/* Output */
+.output { position: sticky; top: 18px; background: linear-gradient(158deg, #0e1a30 0%, #16243f 58%, #1b2c4b 100%); color: var(--cream); box-shadow: var(--shadow-lg); overflow: hidden; }
+.output::after { content: ""; position: absolute; width: 280px; height: 280px; right: -120px; top: -140px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 135, 112, 0.3), transparent 68%); pointer-events: none; }
+.output > * { position: relative; z-index: 1; }
+.output .panel-head { align-items: center; }
+.output h2 { color: var(--cream); }
+.status-pill { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; font-family: var(--font-display); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; white-space: nowrap; }
+.status-pill.ok { background: rgba(79, 195, 161, 0.2); color: #8fe3cc; }
+.status-pill.notes { background: rgba(240, 179, 85, 0.2); color: #f6c97a; }
+.status-pill.draft { background: rgba(255, 135, 112, 0.2); color: #ffa591; }
+.notices { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.notices li { padding: 8px 11px; border-radius: 10px; font-size: 0.79rem; line-height: 1.45; }
+.notices li.err { background: rgba(255, 135, 112, 0.16); color: #ffc4b6; border: 1px solid rgba(255, 135, 112, 0.32); }
+.notices li.warn { background: rgba(240, 179, 85, 0.13); color: #f6d79d; border: 1px solid rgba(240, 179, 85, 0.3); }
+.code {
+  margin: 14px 0 0; padding: 15px 16px; max-height: 430px; overflow: auto; border-radius: 14px;
+  background: rgba(3, 8, 18, 0.55); border: 1px solid var(--light-line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.76rem; line-height: 1.55;
+  color: #e8eef7; white-space: pre; tab-size: 2;
+}
+.output .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.output .actions .btn--coral { flex: 1 1 100%; }
+.copy-status { min-height: 20px; margin: 10px 0 0; font-size: 0.8rem; color: #9fe0cf; }
+.output .fine { margin: 8px 0 0; font-size: 0.76rem; color: var(--light-muted); line-height: 1.5; }
+
+/* Below-fold content */
+.below { padding: 12px 0 10px; }
+.section { padding: 32px 0; }
+.section h2 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -0.03em; line-height: 1.15; }
+.section .sub { margin: 0 0 20px; color: var(--muted); max-width: 740px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.card { background: rgba(255, 255, 255, 0.72); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: var(--shadow-sm); }
+.card h3 { margin: 0 0 10px; font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.015em; }
+.card p { margin: 0 0 10px; color: var(--muted); font-size: 0.94rem; }
+.card p:last-child { margin-bottom: 0; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 12px; }
+.steps li { position: relative; padding-left: 38px; counter-increment: s; color: var(--muted); font-size: 0.93rem; }
+.steps li::before {
+  content: counter(s); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--ink); color: var(--cream); font-family: var(--font-display); font-weight: 800; font-size: 0.78rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.steps li strong { color: var(--ink); font-family: var(--font-display); font-weight: 800; }
+.checklist { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.checklist li { position: relative; padding-left: 22px; color: var(--muted); font-size: 0.92rem; }
+.checklist li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
+details.faq { background: rgba(255, 255, 255, 0.72); border: 1px solid var(--line); border-radius: 16px; padding: 0 18px; margin-bottom: 10px; }
+details.faq summary { cursor: pointer; list-style: none; padding: 16px 30px 16px 0; position: relative; font-family: var(--font-display); font-weight: 800; font-size: 0.98rem; letter-spacing: -0.01em; }
+details.faq summary::-webkit-details-marker { display: none; }
+details.faq summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 9px; height: 9px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateY(-70%) rotate(45deg); transition: transform 0.2s ease; }
+details.faq[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+details.faq .answer { padding: 0 0 16px; color: var(--muted); font-size: 0.94rem; }
+details.faq .answer p { margin: 0; }
+
+.site-footer { border-top: 1px solid var(--line); padding: 26px 0 40px; margin-top: 10px; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.site-footer .brand img { height: 30px; }
+.site-footer p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 16px; }
+.site-footer nav a { font-size: 0.82rem; color: var(--muted); text-decoration: none; }
+.site-footer nav a:hover { color: var(--ink); text-decoration: underline; }
+
+@media (max-width: 960px) {
+  .calc-grid { grid-template-columns: 1fr; }
+  .output { position: relative; top: auto; }
+  .two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .wrap { padding: 0 16px; }
+  .nav a:not(.btn) { display: none; }
+  .hero { padding: 20px 0 16px; }
+  .kicker { font-size: 0.66rem; letter-spacing: 0.07em; padding: 6px 12px; }
+  .panel { padding: 20px; border-radius: 20px; }
+  .field-pair, .field-triple, .checks { grid-template-columns: minmax(0, 1fr); }
+  .time-head, .hour-row { grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr) 54px; gap: 5px; }
+  .hour-row .day { font-size: 0.76rem; }
+  .hour-row input[type="time"] { padding: 5px 6px; font-size: 0.8rem; }
+  .code { max-height: 340px; font-size: 0.72rem; }
+  .section { padding: 24px 0; }
+}
+@media print {
+  .site-header, .hero, .actions, .copy-status, .below, .site-footer, .link-btn { display: none !important; }
+  body { background: #fff; }
+  .calc-grid { display: block; }
+  .panel { box-shadow: none; border: 1px solid #888; page-break-inside: avoid; }
+  .output { background: #fff !important; color: #000 !important; }
+  .output::after { display: none; }
+  .output h2, .output .fine { color: #000 !important; }
+  .code { background: #f4f4f4; color: #000; border: 1px solid #999; max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="https://restorationseoagency.com/?utm_source=schema-generator&amp;utm_medium=tool&amp;utm_campaign=brand" aria-label="Restoration SEO Agency">
+      <img src="assets/brand/logo-light.svg" alt="Restoration SEO Agency" width="150" height="41">
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="../roi-calculator/">ROI calculator</a>
+      <a href="../gbp-checker/">GBP checker</a>
+      <a class="btn btn--ink" href="https://restorationseoagency.com/contact/?utm_source=schema-generator&amp;utm_medium=tool&amp;utm_campaign=header">Free SEO audit</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">Free tool · No signup · Runs in your browser</p>
+      <h1>Restoration Schema Generator</h1>
+      <p>Build valid LocalBusiness, Service and FAQ JSON-LD for a water, fire, mold or storm restoration company. No code, no account, no data sent.</p>
+      <p class="hero-note">Placeholder example uses <strong>restorationtest.xyz</strong>. Replace it with your details, paste the script tag, then test the live URL.</p>
+    </div>
+  </section>
+
+  <section class="calc" id="generator" aria-label="Restoration schema generator">
+    <div class="wrap">
+      <div class="calc-grid">
+
+        <div class="panel inputs">
+          <div class="panel-head">
+            <h2>Business details</h2>
+            <button class="link-btn" type="button" id="clear-form">Clear form</button>
+          </div>
+          <p class="form-note">Prefilled with placeholder data at <strong>restorationtest.xyz</strong>. Replace it with your business details.</p>
+
+          <fieldset class="fs">
+            <legend class="fs-legend">Identity</legend>
+            <div class="fields">
+              <div class="field">
+                <label class="field-label" for="biz-name">Business name</label>
+                <input id="biz-name" type="text" autocomplete="organization" placeholder="Your Restoration Company">
+              </div>
+              <div class="field">
+                <label class="field-label" for="biz-alternate-name">Alternate names <span class="optional">optional, one per line</span></label>
+                <textarea id="biz-alternate-name" rows="2" placeholder="Your Restoration &amp; Water Damage"></textarea>
+                <span class="help">Other names customers or licences use. Becomes alternateName.</span>
+              </div>
+              <div class="field-pair">
+                <div class="field">
+                  <label class="field-label" for="biz-legal-name">Legal name <span class="optional">optional</span></label>
+                  <input id="biz-legal-name" type="text" placeholder="Your Restoration Services LLC">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="biz-founding-date">Founding date <span class="optional">optional</span></label>
+                  <input id="biz-founding-date" type="text" inputmode="numeric" placeholder="2012 or 2012-06">
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="biz-type">Schema business type</label>
+                <select id="biz-type">
+                  <option value="hcb" selected>Home &amp; construction business (recommended for restoration contractors)</option>
+                  <option value="general">General contractor</option>
+                  <option value="emergency">Emergency service (24/7 response team)</option>
+                  <option value="local">Local business (plain)</option>
+                </select>
+                <span class="help">Schema.org has no restoration-specific type. HomeAndConstructionBusiness is the closest fit.</span>
+              </div>
+              <div class="field">
+                <label class="field-label" for="biz-description">Description <span class="optional">optional</span></label>
+                <textarea id="biz-description" rows="3" placeholder="24/7 water, fire, mold and storm damage restoration in your city. We document the loss and work with your insurance carrier."></textarea>
+                <span class="help">Plain sentences about what you do, where you work and how you help with claims. Skip keyword lists.</span>
+              </div>
+              <div class="field-pair">
+                <div class="field">
+                  <label class="field-label" for="biz-slogan">Slogan <span class="optional">optional</span></label>
+                  <input id="biz-slogan" type="text" placeholder="Restore it right.">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="biz-founder">Founder <span class="optional">optional</span></label>
+                  <input id="biz-founder" type="text" placeholder="Founder full name">
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fs">
+            <legend class="fs-legend">Contact and location</legend>
+            <div class="fields">
+              <div class="field">
+                <label class="field-label" for="biz-url">Website URL</label>
+                <input id="biz-url" type="url" inputmode="url" placeholder="https://restorationtest.xyz">
+                <span class="help">Used for the @id links. No trailing slash needed.</span>
+              </div>
+              <div class="field-pair">
+                <div class="field">
+                  <label class="field-label" for="biz-phone">Phone</label>
+                  <input id="biz-phone" type="tel" placeholder="+1 555 555 0100">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="biz-email">Email <span class="optional">optional</span></label>
+                  <input id="biz-email" type="email" placeholder="hello@restorationtest.xyz">
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="biz-street">Street address <span class="optional">optional for service-area businesses</span></label>
+                <input id="biz-street" type="text" autocomplete="street-address" placeholder="123 Example St">
+              </div>
+              <div class="field-triple">
+                <div class="field">
+                  <label class="field-label" for="biz-city">City</label>
+                  <input id="biz-city" type="text" autocomplete="address-level2" placeholder="Your city">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="biz-region">State / region</label>
+                  <input id="biz-region" type="text" autocomplete="address-level1" placeholder="TX">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="biz-zip">ZIP</label>
+                  <input id="biz-zip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000">
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="biz-country">Country</label>
+                <select id="biz-country">
+                  <option value="US" selected>United States</option>
+                  <option value="CA">Canada</option>
+                  <option value="GB">United Kingdom</option>
+                  <option value="AU">Australia</option>
+                  <option value="">Other / skip</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="biz-areas">Service areas <span class="optional">one per line</span></label>
+                <textarea id="biz-areas" rows="3" placeholder="Sample City, TX&#10;Nearby Town, TX"></textarea>
+                <span class="help">Each line becomes a City in areaServed. Only list places you really serve.</span>
+              </div>
+              <div class="field-pair">
+                <div class="field">
+                  <label class="field-label" for="biz-geo-lat">Latitude <span class="optional">optional</span></label>
+                  <input id="biz-geo-lat" type="text" inputmode="decimal" placeholder="e.g. 32.7767">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="biz-geo-lng">Longitude <span class="optional">optional</span></label>
+                  <input id="biz-geo-lng" type="text" inputmode="decimal" placeholder="e.g. -96.7970">
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="biz-hasmap">Map link <span class="optional">optional</span></label>
+                <input id="biz-hasmap" type="url" inputmode="url" placeholder="https://maps.google.com/...">
+                <span class="help">Becomes hasMap. Paste your Google Business Profile or Maps link here.</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fs">
+            <legend class="fs-legend">Services and expertise</legend>
+            <div class="fields">
+              <div class="field">
+                <span class="field-label" id="services-label">Services you offer</span>
+                <div class="checks" role="group" aria-labelledby="services-label">
+                  <label class="check"><input type="checkbox" name="service" value="Water damage restoration" checked><span>Water damage restoration</span></label>
+                  <label class="check"><input type="checkbox" name="service" value="Fire and smoke damage restoration" checked><span>Fire &amp; smoke restoration</span></label>
+                  <label class="check"><input type="checkbox" name="service" value="Mold remediation" checked><span>Mold remediation</span></label>
+                  <label class="check"><input type="checkbox" name="service" value="Storm damage restoration" checked><span>Storm damage restoration</span></label>
+                  <label class="check"><input type="checkbox" name="service" value="Sewage cleanup and biohazard remediation" checked><span>Sewage &amp; biohazard</span></label>
+                  <label class="check"><input type="checkbox" name="service" value="Reconstruction and rebuild" checked><span>Reconstruction &amp; rebuild</span></label>
+                </div>
+                <span class="help">Each one becomes a Service node linked to your business.</span>
+              </div>
+              <div class="field">
+                <label class="field-label" for="biz-custom-services">Other services <span class="optional">optional, one per line</span></label>
+                <textarea id="biz-custom-services" rows="2" placeholder="Crawl space encapsulation&#10;Duct cleaning"></textarea>
+              </div>
+              <div class="field">
+                <label class="field-label" for="biz-knows">Topics you know <span class="optional">optional, one per line</span></label>
+                <textarea id="biz-knows" rows="2" placeholder="Water damage restoration&#10;Insurance claim documentation"></textarea>
+                <span class="help">Becomes knowsAbout: the subjects your team is expert in.</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fs">
+            <legend class="fs-legend">Opening hours</legend>
+            <div class="fields">
+              <div class="field">
+                <label class="toggle-row" for="biz-emergency">
+                  <input id="biz-emergency" type="checkbox">
+                  <span><strong>Open 24 hours a day, every day.</strong> Generates one 00:00–23:59 schedule for all seven days and ignores the weekly grid below.</span>
+                </label>
+              </div>
+              <div class="field">
+                <span class="field-label" id="hours-label">Weekly hours <span class="optional">one range per day</span></span>
+                <p class="help" style="margin:0 0 8px">Used when 24 hours is not ticked. Tick Closed on days you do not take calls or book work.</p>
+                <div class="hours" id="hours-grid" role="group" aria-labelledby="hours-label">
+                  <div class="time-head" aria-hidden="true"><span>Day</span><span>Opens</span><span>Closes</span><span></span></div>
+                  <div class="hour-row">
+                    <span class="day">Monday</span>
+                    <input type="time" id="hours-mon-open" data-day="Monday" data-part="open" aria-label="Monday opening time">
+                    <input type="time" id="hours-mon-close" data-day="Monday" data-part="close" aria-label="Monday closing time">
+                    <label class="closed-lbl"><input type="checkbox" data-day="Monday" data-part="closed" aria-label="Monday closed"> Closed</label>
+                  </div>
+                  <div class="hour-row">
+                    <span class="day">Tuesday</span>
+                    <input type="time" id="hours-tue-open" data-day="Tuesday" data-part="open" aria-label="Tuesday opening time">
+                    <input type="time" id="hours-tue-close" data-day="Tuesday" data-part="close" aria-label="Tuesday closing time">
+                    <label class="closed-lbl"><input type="checkbox" data-day="Tuesday" data-part="closed" aria-label="Tuesday closed"> Closed</label>
+                  </div>
+                  <div class="hour-row">
+                    <span class="day">Wednesday</span>
+                    <input type="time" id="hours-wed-open" data-day="Wednesday" data-part="open" aria-label="Wednesday opening time">
+                    <input type="time" id="hours-wed-close" data-day="Wednesday" data-part="close" aria-label="Wednesday closing time">
+                    <label class="closed-lbl"><input type="checkbox" data-day="Wednesday" data-part="closed" aria-label="Wednesday closed"> Closed</label>
+                  </div>
+                  <div class="hour-row">
+                    <span class="day">Thursday</span>
+                    <input type="time" id="hours-thu-open" data-day="Thursday" data-part="open" aria-label="Thursday opening time">
+                    <input type="time" id="hours-thu-close" data-day="Thursday" data-part="close" aria-label="Thursday closing time">
+                    <label class="closed-lbl"><input type="checkbox" data-day="Thursday" data-part="closed" aria-label="Thursday closed"> Closed</label>
+                  </div>
+                  <div class="hour-row">
+                    <span class="day">Friday</span>
+                    <input type="time" id="hours-fri-open" data-day="Friday" data-part="open" aria-label="Friday opening time">
+                    <input type="time" id="hours-fri-close" data-day="Friday" data-part="close" aria-label="Friday closing time">
+                    <label class="closed-lbl"><input type="checkbox" data-day="Friday" data-part="closed" aria-label="Friday closed"> Closed</label>
+                  </div>
+                  <div class="hour-row">
+                    <span class="day">Saturday</span>
+                    <input type="time" id="hours-sat-open" data-day="Saturday" data-part="open" aria-label="Saturday opening time">
+                    <input type="time" id="hours-sat-close" data-day="Saturday" data-part="close" aria-label="Saturday closing time">
+                    <label class="closed-lbl"><input type="checkbox" data-day="Saturday" data-part="closed" aria-label="Saturday closed"> Closed</label>
+                  </div>
+                  <div class="hour-row">
+                    <span class="day">Sunday</span>
+                    <input type="time" id="hours-sun-open" data-day="Sunday" data-part="open" aria-label="Sunday opening time">
+                    <input type="time" id="hours-sun-close" data-day="Sunday" data-part="close" aria-label="Sunday closing time">
+                    <label class="closed-lbl"><input type="checkbox" data-day="Sunday" data-part="closed" aria-label="Sunday closed"> Closed</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fs">
+            <legend class="fs-legend">Profiles, media and pricing</legend>
+            <div class="fields">
+              <div class="field">
+                <label class="field-label" for="biz-sameas">Profile links (sameAs) <span class="optional">optional, one URL per line</span></label>
+                <textarea id="biz-sameas" rows="3" placeholder="https://www.facebook.com/restorationtest&#10;https://www.instagram.com/restorationtest&#10;https://maps.google.com/..."></textarea>
+                <span class="help">Facebook, Instagram, LinkedIn, Google Business Profile, Yelp, YouTube. Must be full URLs.</span>
+              </div>
+              <div class="field">
+                <label class="field-label" for="biz-logo">Logo URL <span class="optional">optional</span></label>
+                <input id="biz-logo" type="url" inputmode="url" placeholder="https://restorationtest.xyz/logo.png">
+              </div>
+              <div class="field">
+                <label class="field-label" for="biz-images">Image URLs <span class="optional">optional, one per line</span></label>
+                <textarea id="biz-images" rows="2" placeholder="https://restorationtest.xyz/images/photo-1.jpg&#10;https://restorationtest.xyz/images/photo-2.jpg"></textarea>
+                <span class="help">Job photos, team or vehicles. Becomes image.</span>
+              </div>
+              <div class="field-triple">
+                <div class="field">
+                  <label class="field-label" for="biz-price-range">Price range</label>
+                  <select id="biz-price-range">
+                    <option value="">Skip</option>
+                    <option value="$">$</option>
+                    <option value="$$" selected>$$</option>
+                    <option value="$$$">$$$</option>
+                    <option value="$$$$">$$$$</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="biz-payment">Payment accepted</label>
+                  <input id="biz-payment" type="text" placeholder="Cash, Check, Card, Insurance">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="biz-currency">Currency</label>
+                  <input id="biz-currency" type="text" placeholder="USD">
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fs">
+            <legend class="fs-legend">FAQs</legend>
+            <div class="fields">
+              <div class="field">
+                <span class="field-label" id="faq-label">FAQ pairs <span class="optional">optional</span></span>
+                <p class="help" style="margin:0">Each question and answer gets its own box. Only add Q&amp;As that are visible on the page.</p>
+                <div class="faq-list" id="faq-list" role="group" aria-labelledby="faq-label"></div>
+                <button type="button" class="btn btn--outline btn--sm faq-add" id="add-faq">+ Add FAQ</button>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="panel output" aria-label="Generated JSON-LD">
+          <div class="panel-head">
+            <h2>Your JSON-LD</h2>
+            <span class="status-pill draft" id="out-status">Draft</span>
+          </div>
+          <ul class="notices" id="notices" aria-live="polite"></ul>
+          <pre class="code" tabindex="0" aria-label="Generated JSON-LD script"><code id="schema-code"></code></pre>
+          <div class="actions">
+            <button class="btn btn--coral" type="button" id="copy-schema">Copy script tag</button>
+            <button class="btn btn--ghost-light btn--sm" type="button" id="download-schema">Download .json</button>
+            <a class="btn btn--ghost-light btn--sm" href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Rich Results Test ↗</a>
+          </div>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          <p class="fine">Schema that does not match the visible page can be treated as spam. Replace the example details with your real business details and keep your name, phone and address identical to the page.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="below">
+    <section class="section" id="what" aria-labelledby="what-title">
+      <div class="wrap">
+        <h2 id="what-title">What this generator builds</h2>
+        <p class="sub">One JSON-LD graph with three connected pieces, using @id references so search engines can tell they describe the same business.</p>
+        <div class="two-col">
+          <div class="card">
+            <h3>Business, services and FAQs</h3>
+            <ul class="checklist">
+              <li><strong>LocalBusiness</strong> with name, alternate names, legal name, description, slogan, phone, address, geo coordinates, areaServed, custom opening hours, logo, images, sameAs profiles and knowsAbout topics.</li>
+              <li><strong>Service nodes</strong>, one per loss type, each pointing back to the business as its provider.</li>
+              <li><strong>FAQPage</strong> built from questions and answers you add (optional).</li>
+            </ul>
+            <p style="margin-top:12px">Everything runs in your browser. Nothing is sent, stored or emailed.</p>
+          </div>
+          <div class="card">
+            <h3>What it leaves out on purpose</h3>
+            <ul class="checklist">
+              <li><strong>Star ratings.</strong> Google does not award review snippets for self-serving reviews on your own site, so AggregateRating is left out.</li>
+              <li><strong>Fake locations.</strong> Use one LocalBusiness node per real staffed location. Do not list virtual offices.</li>
+              <li><strong>Keyword-stuffed names.</strong> Your name must be the name customers see on your building, van and paperwork.</li>
+              <li><strong>Unused markup.</strong> FAQ schema only makes sense when the same Q&amp;A is visible on the page.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <h2 id="install-title">How to add it to your restoration website</h2>
+        <p class="sub">Five minutes for a developer, or one paste into a custom HTML block if your theme has one.</p>
+        <div class="card">
+          <ol class="steps">
+            <li><strong>Fill in the form</strong> with the same name, phone, address and service areas your website shows.</li>
+            <li><strong>Copy the script tag.</strong> Paste it before the closing &lt;/head&gt; tag in your page template, or into your site's footer / custom code area.</li>
+            <li><strong>Put it once on the page.</strong> Do not paste the same block twice, and do not add a second LocalBusiness block from another plugin.</li>
+            <li><strong>Test the live URL</strong> in Google's Rich Results Test and fix anything it flags.</li>
+            <li><strong>Repeat per location.</strong> A second office or service hub gets its own page and its own LocalBusiness node.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <p class="sub">Short answers before you paste JSON-LD into a live restoration site.</p>
+
+        <details class="faq">
+          <summary>Which schema.org type should a restoration company use?</summary>
+          <div class="answer"><p>Schema.org has no restoration-specific business type. HomeAndConstructionBusiness is the closest fit for most restoration contractors, GeneralContractor works for rebuild-heavy companies, and EmergencyService fits a 24/7 emergency response team. The generator uses whichever type you pick and links each Service node back to it with @id.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Why is there no star rating in the schema?</summary>
+          <div class="answer"><p>Google does not award review snippets for reviews of your own business that you place on your own site (self-serving reviews). Adding AggregateRating can trigger a structured data warning or penalty. Show your Google rating on the page instead, and keep review markup for third-party review pages.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Should areaServed list every city in my state?</summary>
+          <div class="answer"><p>No. List the cities and towns you really serve, the same ones that appear on the page. A long list of places you do not cover can look like spam and does not match the visible content.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Do I still need FAQ schema if Google rarely shows FAQ rich results?</summary>
+          <div class="answer"><p>Yes, it is still worth adding for clarity. Google mostly limits FAQ rich results to authoritative government and health sites, but the markup makes your answers easier for search engines and AI answer tools to read. Only mark up questions and answers that are visible on the page.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Can I set custom opening hours for each day?</summary>
+          <div class="answer"><p>Yes. Leave the 24-hour box unticked and set opening and closing times for each day, or tick Closed for days you do not take calls. Days with the same times are grouped into one OpeningHoursSpecification entry, and closed days are left out. If you tick 24 hours a day, the generator emits one 00:00–23:59 schedule for all seven days and ignores the weekly grid.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Where do I paste the JSON-LD?</summary>
+          <div class="answer"><p>Paste the script tag before the closing &lt;/head&gt; tag in your site's template, or in the site's footer or custom code area. Add it once per business location, then test the live URL in Google's Rich Results Test.</p></div>
+        </details>
+        <details class="faq">
+          <summary>Can I use one schema block for several locations?</summary>
+          <div class="answer"><p>Not in this generator. Each location with its own address and phone should have its own LocalBusiness node and its own page or sub-organization. Running the generator once per location keeps names, phones and addresses accurate.</p></div>
+        </details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="https://restorationseoagency.com/?utm_source=schema-generator&amp;utm_medium=tool&amp;utm_campaign=footer" aria-label="Restoration SEO Agency">
+      <img src="assets/brand/logo-light.svg" alt="Restoration SEO Agency" width="118" height="32">
+    </a>
+    <nav aria-label="Footer">
+      <a href="../roi-calculator/">ROI calculator</a>
+      <a href="../gbp-checker/">GBP checker</a>
+      <a href="https://restorationseoagency.com/services/?utm_source=schema-generator&amp;utm_medium=tool&amp;utm_campaign=footer">Services</a>
+      <a href="https://restorationseoagency.com/contact/?utm_source=schema-generator&amp;utm_medium=tool&amp;utm_campaign=footer">Contact</a>
+    </nav>
+    <p>© 2027 Restoration SEO Agency · Runs in your browser. Nothing is sent or stored.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var TYPE_MAP = {
+    hcb: ['HomeAndConstructionBusiness'],
+    general: ['GeneralContractor'],
+    emergency: ['EmergencyService'],
+    local: ['LocalBusiness']
+  };
+  var DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  var DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+  var EXAMPLE = {
+    'biz-name': 'Example Restoration',
+    'biz-alternate-name': 'Example Restoration & Water Damage',
+    'biz-legal-name': 'Example Restoration Services LLC',
+    'biz-url': 'https://restorationtest.xyz',
+    'biz-phone': '+1 555 555 0100',
+    'biz-email': 'hello@restorationtest.xyz',
+    'biz-type': 'hcb',
+    'biz-founding-date': '2012',
+    'biz-description': '24/7 water, fire, mold and storm damage restoration in Sample City and nearby towns. We document the loss and work directly with your insurance carrier.',
+    'biz-slogan': 'Restore it right.',
+    'biz-founder': 'Jordan Sample',
+    'biz-street': '123 Example St',
+    'biz-city': 'Sample City',
+    'biz-region': 'TX',
+    'biz-zip': '00000',
+    'biz-country': 'US',
+    'biz-areas': 'Sample City, TX\nNearby Town, TX',
+    'biz-geo-lat': '',
+    'biz-geo-lng': '',
+    'biz-hasmap': '',
+    'biz-custom-services': '',
+    'biz-knows': 'Water damage restoration\nFire and smoke restoration\nMold remediation\nInsurance claim documentation',
+    'biz-sameas': 'https://www.facebook.com/restorationtest\nhttps://www.instagram.com/restorationtest\nhttps://www.linkedin.com/company/restorationtest',
+    'biz-logo': 'https://restorationtest.xyz/logo.png',
+    'biz-images': 'https://restorationtest.xyz/images/water-extraction.jpg\nhttps://restorationtest.xyz/images/crew-and-van.jpg',
+    'biz-price-range': '$$',
+    'biz-payment': 'Cash, Check, Credit Card, Insurance',
+    'biz-currency': 'USD'
+  };
+  var EXAMPLE_HOURS = {
+    mon: ['07:00', '19:00', false],
+    tue: ['07:00', '19:00', false],
+    wed: ['07:00', '19:00', false],
+    thu: ['07:00', '19:00', false],
+    fri: ['07:00', '19:00', false],
+    sat: ['08:00', '14:00', false],
+    sun: ['', '', true]
+  };
+  var EXAMPLE_FAQS = [
+    ['Do you work with insurance claims?', 'Yes. We document the loss and work directly with your carrier.'],
+    ['How fast can you get to a water emergency?', 'Our crews answer 24/7 and typically arrive within 60 minutes in Sample City.']
+  ];
+
+  function val(id) { return String($(id).value || '').trim(); }
+  function slugify(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+  function splitLines(raw) {
+    return String(raw || '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+  function cleanSiteUrl(raw) {
+    var s = String(raw || '').trim();
+    if (!s) return null;
+    if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+    try {
+      var u = new URL(s);
+      if (!u.hostname || u.hostname.indexOf('.') === -1) return null;
+      return u;
+    } catch (e) { return null; }
+  }
+  function isHttpUrl(s) {
+    try {
+      var u = new URL(s);
+      return /^https?:$/.test(u.protocol) && u.hostname.indexOf('.') !== -1;
+    } catch (e) { return false; }
+  }
+
+  function hourInputs(day) {
+    return {
+      open: document.querySelector('#hours-grid input[data-part="open"][data-day="' + day + '"]'),
+      close: document.querySelector('#hours-grid input[data-part="close"][data-day="' + day + '"]'),
+      closed: document.querySelector('#hours-grid input[data-part="closed"][data-day="' + day + '"]')
+    };
+  }
+  function setDayHours(day, open, close, closed) {
+    var el = hourInputs(day);
+    if (!el.open) return;
+    el.open.value = open || '';
+    el.close.value = close || '';
+    el.closed.checked = !!closed;
+  }
+  function syncHoursDisabled() {
+    var off = $('biz-emergency').checked;
+    var grid = $('hours-grid');
+    grid.classList.toggle('is-disabled', off);
+    Array.prototype.forEach.call(grid.querySelectorAll('input'), function (el) { el.disabled = off; });
+  }
+
+  var faqSeq = 0;
+  function renumberFaq() {
+    var list = $('faq-list');
+    Array.prototype.forEach.call(list.children, function (item, i) {
+      var num = item.querySelector('.faq-item-num');
+      if (num) num.textContent = 'FAQ ' + (i + 1);
+      var rm = item.querySelector('.faq-remove');
+      if (rm) rm.setAttribute('aria-label', 'Remove FAQ ' + (i + 1));
+    });
+  }
+  function addFaqRow(question, answer) {
+    faqSeq += 1;
+    var list = $('faq-list');
+    var item = document.createElement('div');
+    item.className = 'faq-item';
+
+    var head = document.createElement('div');
+    head.className = 'faq-item-head';
+    var num = document.createElement('span');
+    num.className = 'faq-item-num';
+    num.textContent = 'FAQ ' + (list.children.length + 1);
+    var rm = document.createElement('button');
+    rm.type = 'button';
+    rm.className = 'faq-remove';
+    rm.textContent = 'Remove';
+    head.appendChild(num);
+    head.appendChild(rm);
+
+    var qWrap = document.createElement('div');
+    var qLabel = document.createElement('label');
+    qLabel.className = 'faq-sub';
+    var qId = 'faq-q-' + faqSeq;
+    qLabel.setAttribute('for', qId);
+    qLabel.textContent = 'Question';
+    var q = document.createElement('input');
+    q.type = 'text';
+    q.id = qId;
+    q.className = 'faq-q';
+    q.placeholder = 'Do you work with insurance claims?';
+    q.value = question || '';
+    qWrap.appendChild(qLabel);
+    qWrap.appendChild(q);
+
+    var aWrap = document.createElement('div');
+    var aLabel = document.createElement('label');
+    aLabel.className = 'faq-sub';
+    var aId = 'faq-a-' + faqSeq;
+    aLabel.setAttribute('for', aId);
+    aLabel.textContent = 'Answer';
+    var a = document.createElement('textarea');
+    a.id = aId;
+    a.className = 'faq-a';
+    a.rows = 2;
+    a.placeholder = 'Yes. We document the loss and work directly with your carrier.';
+    a.value = answer || '';
+    aWrap.appendChild(aLabel);
+    aWrap.appendChild(a);
+
+    item.appendChild(head);
+    item.appendChild(qWrap);
+    item.appendChild(aWrap);
+    list.appendChild(item);
+    renumberFaq();
+    return item;
+  }
+
+  function loadExample() {
+    Object.keys(EXAMPLE).forEach(function (id) {
+      var el = $(id);
+      if (el) el.value = EXAMPLE[id];
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="service"]'), function (cb) { cb.checked = true; });
+    $('biz-emergency').checked = false;
+    DAYS.forEach(function (day, i) {
+      var h = EXAMPLE_HOURS[DAY_KEYS[i]];
+      setDayHours(day, h[0], h[1], h[2]);
+    });
+    syncHoursDisabled();
+    $('faq-list').textContent = '';
+    EXAMPLE_FAQS.forEach(function (pair) { addFaqRow(pair[0], pair[1]); });
+  }
+
+  function clearForm() {
+    Array.prototype.forEach.call(document.querySelectorAll('.inputs input[type="text"], .inputs input[type="url"], .inputs input[type="tel"], .inputs input[type="email"], .inputs input[type="time"], .inputs textarea'), function (el) { el.value = ''; });
+    Array.prototype.forEach.call(document.querySelectorAll('.closed-lbl input'), function (cb) { cb.checked = false; });
+    $('biz-type').value = 'hcb';
+    $('biz-country').value = 'US';
+    $('biz-price-range').value = '';
+    $('biz-emergency').checked = false;
+    syncHoursDisabled();
+    $('faq-list').textContent = '';
+    addFaqRow('', '');
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="service"]'), function (cb) { cb.checked = true; });
+    generate();
+  }
+
+  function build() {
+    var errors = [];
+    var warnings = [];
+    var name = val('biz-name');
+    var phone = val('biz-phone');
+    var email = val('biz-email');
+    var site = cleanSiteUrl(val('biz-url'));
+    var areas = splitLines(val('biz-areas'));
+    var street = val('biz-street'), city = val('biz-city'), region = val('biz-region'), zip = val('biz-zip'), country = val('biz-country');
+    var emergency = $('biz-emergency').checked;
+    var typeKey = $('biz-type').value;
+    var base = '', bizId = '', homeUrl = '';
+
+    if (!name) errors.push('Add the business name exactly as customers see it.');
+    if (!site) errors.push('Add the website URL, for example https://restorationtest.xyz.');
+    else {
+      base = site.origin + site.pathname.replace(/\/+$/, '');
+      bizId = base + '/#business';
+      homeUrl = base + '/';
+    }
+    if (!phone) errors.push('Add the main phone number in international format.');
+    else if (phone.charAt(0) !== '+') warnings.push('Phone numbers work best in international format, for example +1 555 555 0100.');
+
+    var hasAddress = street || city || region || zip;
+    if (!hasAddress && !areas.length) errors.push('Add a city/state or at least one service area.');
+
+    var address = null;
+    if (hasAddress) {
+      if (!city || !region) warnings.push('Add both city and state/region so the PostalAddress is complete.');
+      address = { '@type': 'PostalAddress' };
+      if (street) address.streetAddress = street;
+      if (city) address.addressLocality = city;
+      if (region) address.addressRegion = region;
+      if (zip) address.postalCode = zip;
+      if (country) address.addressCountry = country;
+    } else {
+      warnings.push('No street address: fine for a service-area business, as long as areaServed lists your cities.');
+    }
+
+    var areaObjects = areas.map(function (a) { return { '@type': 'City', name: a }; });
+
+    var services = Array.prototype.slice.call(document.querySelectorAll('input[name="service"]:checked')).map(function (cb) { return cb.value; });
+    splitLines(val('biz-custom-services')).forEach(function (s) { services.push(s); });
+    var seen = {};
+    services = services.filter(function (s) { var k = s.toLowerCase(); if (seen[k]) return false; seen[k] = true; return true; });
+    if (!services.length) errors.push('Select or add at least one service.');
+
+    var sameAs = [], seenLinks = {};
+    splitLines(val('biz-sameas')).forEach(function (u) {
+      if (!isHttpUrl(u)) { warnings.push('Skipped a profile link that is not a full URL: ' + u); return; }
+      if (!seenLinks[u]) { seenLinks[u] = true; sameAs.push(u); }
+    });
+    if (!sameAs.length) warnings.push('Optional: add your Google Business Profile, Facebook or Instagram URLs to sameAs.');
+
+    var logo = val('biz-logo');
+    if (logo && !isHttpUrl(logo)) { warnings.push('Logo URL is not a full http(s) URL and was skipped.'); logo = ''; }
+
+    var images = [], badImages = 0;
+    splitLines(val('biz-images')).forEach(function (u) {
+      if (isHttpUrl(u)) images.push(u); else badImages += 1;
+    });
+    if (badImages) warnings.push(badImages + ' image ' + (badImages === 1 ? 'URL is not a full http(s) URL and was skipped.' : 'URLs are not full http(s) URLs and were skipped.'));
+
+    var hasMap = val('biz-hasmap');
+    if (hasMap && !isHttpUrl(hasMap)) { warnings.push('Map link is not a full http(s) URL and was skipped.'); hasMap = ''; }
+
+    var foundingDate = val('biz-founding-date');
+    if (foundingDate && !/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(foundingDate)) {
+      warnings.push('Founding date should look like 2012, 2012-06 or 2012-06-15. It was skipped.');
+      foundingDate = '';
+    }
+
+    var latRaw = val('biz-geo-lat'), lngRaw = val('biz-geo-lng');
+    var geo = null;
+    if (latRaw || lngRaw) {
+      var numRe = /^-?\d+(\.\d+)?$/;
+      var lat = parseFloat(latRaw), lng = parseFloat(lngRaw);
+      if (numRe.test(latRaw) && numRe.test(lngRaw) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+        geo = { '@type': 'GeoCoordinates', latitude: lat, longitude: lng };
+      } else {
+        warnings.push('Coordinates need both latitude (-90 to 90) and longitude (-180 to 180) as decimal numbers. geo was skipped.');
+      }
+    }
+
+    var openingHours = [];
+    if (emergency) {
+      openingHours = [{
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: DAYS.slice(),
+        opens: '00:00',
+        closes: '23:59'
+      }];
+    } else {
+      var groups = [];
+      var incomplete = 0;
+      DAYS.forEach(function (day) {
+        var el = hourInputs(day);
+        if (el.closed.checked) return;
+        var o = el.open.value, c = el.close.value;
+        if (!o && !c) return;
+        if (!o || !c) { incomplete += 1; return; }
+        if (c <= o) { warnings.push('Closing time must be after opening time on ' + day + '. That day was skipped.'); return; }
+        var key = o + '-' + c;
+        var g = null;
+        groups.forEach(function (x) { if (x.key === key) g = x; });
+        if (!g) { g = { key: key, opens: o, closes: c, days: [] }; groups.push(g); }
+        g.days.push(day);
+      });
+      if (incomplete) warnings.push(incomplete + ' day' + (incomplete === 1 ? ' has' : 's have') + ' only one time filled in and ' + (incomplete === 1 ? 'was' : 'were') + ' skipped.');
+      if (!groups.length && !incomplete) warnings.push('No opening hours set: tick 24 hours a day or add opening and closing times.');
+      groups.forEach(function (g) {
+        openingHours.push({ '@type': 'OpeningHoursSpecification', dayOfWeek: g.days, opens: g.opens, closes: g.closes });
+      });
+    }
+
+    var faqs = [];
+    var partialFaq = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('#faq-list .faq-item'), function (item) {
+      var qEl = item.querySelector('.faq-q'), aEl = item.querySelector('.faq-a');
+      var q = String(qEl ? qEl.value : '').trim(), a = String(aEl ? aEl.value : '').trim();
+      if (!q && !a) return;
+      if (q && a) { faqs.push({ q: q, a: a }); return; }
+      partialFaq += 1;
+    });
+    if (partialFaq) warnings.push(partialFaq + ' FAQ row' + (partialFaq === 1 ? ' has' : 's have') + ' only a question or only an answer and ' + (partialFaq === 1 ? 'was' : 'were') + ' skipped. Fill in both boxes to include it.');
+    if (!faqs.length && !partialFaq) warnings.push('Optional: add a few FAQ pairs to generate FAQPage schema.');
+
+    if (!site) {
+      // Still show a readable draft using the placeholder domain so the JSON structure is visible.
+      base = 'https://restorationtest.xyz'; bizId = base + '/#business'; homeUrl = base + '/';
+    }
+
+    var alternateNames = splitLines(val('biz-alternate-name'));
+    var knowsAbout = splitLines(val('biz-knows'));
+    var legalName = val('biz-legal-name');
+    var description = val('biz-description');
+    var slogan = val('biz-slogan');
+    var founderName = val('biz-founder');
+    var priceRange = $('biz-price-range').value;
+    var paymentAccepted = val('biz-payment');
+    var currenciesAccepted = val('biz-currency');
+
+    var biz = { '@type': TYPE_MAP[typeKey] || ['LocalBusiness'], '@id': bizId };
+    if (name) biz.name = name;
+    if (alternateNames.length === 1) biz.alternateName = alternateNames[0];
+    else if (alternateNames.length > 1) biz.alternateName = alternateNames;
+    if (legalName) biz.legalName = legalName;
+    if (description) biz.description = description;
+    if (slogan) biz.slogan = slogan;
+    biz.url = homeUrl;
+    if (phone) biz.telephone = phone;
+    if (email) biz.email = email;
+    if (foundingDate) biz.foundingDate = foundingDate;
+    if (founderName) biz.founder = { '@type': 'Person', name: founderName };
+    if (priceRange) biz.priceRange = priceRange;
+    if (paymentAccepted) biz.paymentAccepted = paymentAccepted;
+    if (currenciesAccepted) biz.currenciesAccepted = currenciesAccepted;
+    if (address) biz.address = address;
+    if (geo) biz.geo = geo;
+    if (hasMap) biz.hasMap = hasMap;
+    if (areaObjects.length) biz.areaServed = areaObjects;
+    if (openingHours.length) biz.openingHoursSpecification = openingHours;
+    if (logo) biz.logo = logo;
+    if (images.length === 1) biz.image = images[0];
+    else if (images.length > 1) biz.image = images;
+    if (sameAs.length) biz.sameAs = sameAs;
+    if (knowsAbout.length === 1) biz.knowsAbout = knowsAbout[0];
+    else if (knowsAbout.length > 1) biz.knowsAbout = knowsAbout;
+
+    var graph = [biz];
+    services.forEach(function (service) {
+      var node = {
+        '@type': 'Service',
+        '@id': base + '/#service-' + slugify(service),
+        name: service,
+        serviceType: service,
+        provider: { '@id': bizId }
+      };
+      if (areaObjects.length) node.areaServed = areaObjects.slice();
+      graph.push(node);
+    });
+    if (faqs.length) {
+      graph.push({
+        '@type': 'FAQPage',
+        '@id': base + '/#faq',
+        mainEntity: faqs.map(function (f) {
+          return { '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } };
+        })
+      });
+    }
+
+    var doc = { '@context': 'https://schema.org', '@graph': graph };
+    var json = JSON.stringify(doc, null, 2);
+    var scriptTag = '<script type="application/ld+json">\n' + json + '\n<\/script>';
+    return { errors: errors, warnings: warnings, json: json, script: scriptTag };
+  }
+
+  var lastBuilt = null;
+  var timer = null;
+
+  function generate() {
+    var out = build();
+    lastBuilt = out;
+    $('schema-code').textContent = out.script;
+
+    var notices = $('notices');
+    notices.textContent = '';
+    out.errors.forEach(function (msg) {
+      var li = document.createElement('li'); li.className = 'err'; li.textContent = msg; notices.appendChild(li);
+    });
+    out.warnings.forEach(function (msg) {
+      var li = document.createElement('li'); li.className = 'warn'; li.textContent = msg; notices.appendChild(li);
+    });
+    notices.hidden = !out.errors.length && !out.warnings.length;
+
+    var pill = $('out-status');
+    if (out.errors.length) { pill.textContent = 'Draft'; pill.className = 'status-pill draft'; }
+    else if (out.warnings.length) { pill.textContent = 'Ready, with notes'; pill.className = 'status-pill notes'; }
+    else { pill.textContent = 'Ready'; pill.className = 'status-pill ok'; }
+  }
+
+  function schedule() { clearTimeout(timer); timer = setTimeout(generate, 120); }
+
+  function copyText(text, done) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove(); done(ok);
+    }
+  }
+
+  function setStatus(msg) {
+    var el = $('copy-status');
+    el.textContent = msg;
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.textContent = ''; }, 4500);
+  }
+
+  $('copy-schema').addEventListener('click', function () {
+    if (!lastBuilt) return;
+    copyText(lastBuilt.script, function (ok) {
+      setStatus(ok ? 'Copied. Paste it before the closing </head> tag, then test the live URL.' : 'Could not copy automatically. Select the code and copy it.');
+    });
+  });
+
+  $('download-schema').addEventListener('click', function () {
+    if (!lastBuilt) return;
+    var blob = new Blob([lastBuilt.json + '\n'], { type: 'application/ld+json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'restoration-schema.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+
+  $('clear-form').addEventListener('click', clearForm);
+
+  var inputs = document.querySelectorAll('.inputs input, .inputs select, .inputs textarea');
+  Array.prototype.forEach.call(inputs, function (el) {
+    el.addEventListener('input', schedule);
+    el.addEventListener('change', schedule);
+  });
+  $('biz-emergency').addEventListener('change', syncHoursDisabled);
+
+  $('add-faq').addEventListener('click', function () {
+    var item = addFaqRow('', '');
+    var q = item.querySelector('.faq-q');
+    if (q) q.focus();
+    generate();
+  });
+  $('faq-list').addEventListener('input', schedule);
+  $('faq-list').addEventListener('change', schedule);
+  $('faq-list').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.faq-remove') : null;
+    if (!btn) return;
+    var item = btn.closest('.faq-item');
+    if (item) item.remove();
+    renumberFaq();
+    generate();
+  });
+
+  loadExample();
+  generate();
+
+  /* Exposed for the local QA harness. */
+  window.__rsaBuildSchema = build;
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://restorationseoagency.com/tools/schema-generator/#app",
+      "name": "Restoration Schema Generator",
+      "url": "https://restorationseoagency.com/tools/schema-generator/",
+      "description": "Free generator that builds LocalBusiness, Service and FAQ JSON-LD for water, fire, mold and storm restoration company websites.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "LocalBusiness JSON-LD with alternateName, legalName, description, geo and hasMap",
+        "Custom weekly opening hours or a 24/7 schedule",
+        "One Service node per loss type with provider @id links",
+        "sameAs profiles, logo, images, price range, payments and knowsAbout",
+        "Optional FAQPage schema",
+        "Copy-ready script tag and JSON download"
+      ],
+      "publisher": { "@id": "https://restorationseoagency.com/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://restorationseoagency.com/tools/schema-generator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which schema.org type should a restoration company use?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Schema.org has no restoration-specific business type. HomeAndConstructionBusiness is the closest fit for most restoration contractors, GeneralContractor works for rebuild-heavy companies, and EmergencyService fits a 24/7 emergency response team. The generator uses whichever type you pick and links each Service node back to it with @id." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is there no star rating in the schema?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Google does not award review snippets for reviews of your own business that you place on your own site (self-serving reviews). Adding AggregateRating can trigger a structured data warning or penalty. Show your Google rating on the page instead, and keep review markup for third-party review pages." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should areaServed list every city in my state?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. List the cities and towns you really serve, the same ones that appear on the page. A long list of places you do not cover can look like spam and does not match the visible content." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I still need FAQ schema if Google rarely shows FAQ rich results?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, it is still worth adding for clarity. Google mostly limits FAQ rich results to authoritative government and health sites, but the markup makes your answers easier for search engines and AI answer tools to read. Only mark up questions and answers that are visible on the page." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I set custom opening hours for each day?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Leave the 24-hour box unticked and set opening and closing times for each day, or tick Closed for days you do not take calls. Days with the same times are grouped into one OpeningHoursSpecification entry, and closed days are left out. If you tick 24 hours a day, the generator emits one 00:00–23:59 schedule for all seven days and ignores the weekly grid." }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do I paste the JSON-LD?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Paste the script tag before the closing </head> tag in your site's template, or in the site's footer or custom code area. Add it once per business location, then test the live URL in Google's Rich Results Test." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use one schema block for several locations?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Not in this generator. Each location with its own address and phone should have its own LocalBusiness node and its own page or sub-organization. Running the generator once per location keeps names, phones and addresses accurate." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
